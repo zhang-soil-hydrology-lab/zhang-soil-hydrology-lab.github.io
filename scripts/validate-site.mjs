@@ -206,6 +206,7 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
     const m = html.match(new RegExp(`class="zsh-top-${key}"[\\s\\S]*?<a [^>]*href="([^"]*)"[^>]*>${label} ↑`));
     if (!m) err(`${key}: footer link "${label} ↑" missing`); else if (m[1] !== '#') err(`${key}: footer link "${label} ↑" must be a same-page anchor (href="#"), found ${m[1]}`);
   }
+  for (const g of ['.5rem', '.75rem', '1rem']) if (!css.includes(`footer.article-grid { column-gap: ${g}; }`)) err(`custom.css: footer column-gap ${g} (must mirror the theme's article grid gap so the footer aligns with Research/Publications content) is missing`);
   if (/body:has\(\.myst-top-nav-item[^{]*zsh-top/.test(css)) err('custom.css: footer back-to-top visibility must not depend on navigation hrefs');
 }
 

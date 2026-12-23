@@ -495,11 +495,18 @@ article.content:has(.zsh-vision, .zsh-papers) {
   padding-inline: 0;
 }
 
+/* The theme gives the article grid (class subgrid-gap) a column gap that grows with the viewport:
+   .5rem from 768px, .75rem from 1280px, 1rem from 1536px. The footer grid has the same tracks but no gap,
+   so its columns drift away from the page content. Use the theme's own values (same breakpoints) so that the
+   footer text and the separator line share the content column's left and right edges at every width. */
+@media (min-width: 768px) {
+  body:has(.zsh-vision, .zsh-papers) footer.article-grid { column-gap: .5rem; }
+}
 @media (min-width: 1280px) {
-  /* the theme gives the article grid a column gap that the footer grid lacks */
-  body:has(.zsh-vision, .zsh-papers) footer.article-grid {
-    column-gap: 12px;
-  }
+  body:has(.zsh-vision, .zsh-papers) footer.article-grid { column-gap: .75rem; }
+}
+@media (min-width: 1536px) {
+  body:has(.zsh-vision, .zsh-papers) footer.article-grid { column-gap: 1rem; }
 }
 
 @media (max-width: 1279px) {
