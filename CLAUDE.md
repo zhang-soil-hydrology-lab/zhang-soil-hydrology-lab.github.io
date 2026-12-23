@@ -47,7 +47,7 @@ Homepage specifics (do not change unless asked): the four animation stages (Rain
 ### Shared header and footer
 
 - **Header:** one design on all seven pages — Root X logo, "Zhang Soil Hydrology Lab" + "University of Tennessee, Knoxville", navigation Home · Research · People · Publications · Teaching · News · Join Us, teal active underline, no theme toggle, light only. On the homepage it is Home V3's own markup; on the six MyST pages it is the MyST header restyled by the "Header" block of `custom.css` using the same numbers. If the homepage header changes, change that block identically. Check with an automated rectangle comparison across all seven pages.
-- **Footer:** `lab-footer.md` (address + one back-to-top link per page, the right one shown by CSS from the active nav item). Do not duplicate it per page.
+- **Footer:** `lab-footer.md` (address + one back-to-top link per page). Do not duplicate it per page. Each of the six MyST pages must show exactly one "<Page> ↑" link at the right of the footer (like the homepage's "Home ↑"); it scrolls to the top of the current page. Which link shows is decided by `html[data-zsh-page="<key>"]` (written by `seo-postprocess.mjs`, recomputed from the URL by `site-header.js`), **never by matching nav hrefs** (that broke once when nav hrefs got trailing slashes). `seo-postprocess.mjs` rewrites the link hrefs to `#` and `site-header.js` handles the click (smooth scroll, instant with reduced motion, no navigation). `npm run validate` checks the attribute, the CSS rules and the links.
 
 ### News synchronization
 

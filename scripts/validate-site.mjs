@@ -194,6 +194,21 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
   for (const f of ['people', 'teaching', 'news', 'join-us']) if (!/<h1\b/.test(read(f + '/index.html'))) err(`${f}: semantic h1 missing (it must stay in the document, visually hidden)`);
 }
 
+// Footer back-to-top links: one per page, shown from html[data-zsh-page] (not from nav hrefs), each a same-page anchor.
+{
+  const labels = { research: 'Research', people: 'People', publications: 'Publications', teaching: 'Teaching', news: 'News', 'join-us': 'Join Us' };
+  const cssHref = (read('people/index.html').match(/(\/(?:build|_public)\/custom-[0-9a-f]+\.css)/) || [])[1];
+  const css = cssHref ? readFileSync(join(OUT, cssHref.slice(1)), 'utf8') : '';
+  for (const [key, label] of Object.entries(labels)) {
+    const html = read(`${key}/index.html`);
+    if (!html.includes(`<html lang="en" data-zsh-page="${key}"`)) err(`${key}: <html data-zsh-page="${key}"> missing (footer back-to-top link)`);
+    if (!css.includes(`html[data-zsh-page="${key}"] .zsh-address .zsh-top-${key}`)) err(`custom.css: rule showing the ${label} back-to-top link is missing`);
+    const m = html.match(new RegExp(`class="zsh-top-${key}"[\\s\\S]*?<a [^>]*href="([^"]*)"[^>]*>${label} ↑`));
+    if (!m) err(`${key}: footer link "${label} ↑" missing`); else if (m[1] !== '#') err(`${key}: footer link "${label} ↑" must be a same-page anchor (href="#"), found ${m[1]}`);
+  }
+  if (/body:has\(\.myst-top-nav-item[^{]*zsh-top/.test(css)) err('custom.css: footer back-to-top visibility must not depend on navigation hrefs');
+}
+
 for (const f of ['sitemap.xml', 'robots.txt']) {
   if (!existsSync(join(OUT, f))) continue;
   const urls = [...read(f).matchAll(/https?:\/\/[^\s<"']+/g)].map((m) => m[0]);

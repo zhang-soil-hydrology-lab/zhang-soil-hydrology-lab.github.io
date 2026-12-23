@@ -121,14 +121,14 @@ function patch(page) {
   const ld = JSON.stringify(graph(page)).replace(/</g, '\\u003c');
   html = head + '<!-- zsh-seo -->' + append.join('') + `<script type="application/ld+json">${ld}</script>` +
     (page.key === 'home' ? '' : guardTag()) + (S.ANALYTICS_ENABLED ? analyticsTag : '') + rest;
-  if (page.key !== 'home') html = tuneMystPage(html);
+  if (page.key !== 'home') html = tuneMystPage(html, page);
   writeFileSync(p, html);
 }
 
 // MyST pages: internal links point straight at the canonical URLs (no redirect, no /index.html duplicate),
 // the body font is preloaded, below-the-fold images load lazily.
 // Note: do NOT edit or remove existing <head> nodes here (React hydration compares stylesheet links and fails with #418).
-function tuneMystPage(html) {
+function tuneMystPage(html, page) {
   const T = (process.env.ZSH_TUNE || 'font,links,lazy').split(',');
   const i = html.indexOf('</head>');
   let head = html.slice(0, i), body = html.slice(i);
@@ -138,6 +138,9 @@ function tuneMystPage(html) {
   if (T.includes('links')) body = fix(body);
   let n = 0;
   if (T.includes('lazy')) body = body.replace(/<img\b[^>]*>/g, (tag) => (++n <= 2 || /loading=/.test(tag) ? tag : tag.replace('<img', '<img loading="lazy" decoding="async"')));
+  // Footer back-to-top links: mark the page on <html> (the CSS shows the matching link) and make each link a same-page anchor.
+  head = head.replace('<html lang="en"', `<html lang="en" data-zsh-page="${page.key}"`);
+  body = body.replace(/(class="zsh-top-[a-z-]+"[\s\S]*?<a [^>]*?href=")[^"]*(")/g, '$1#$2');
   return head + body;
 }
 

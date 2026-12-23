@@ -603,16 +603,18 @@ body:has(.zsh-papers) .myst-bibliography {
   color: #8cd5be;
 }
 
-body:has(.myst-top-nav-item a[aria-current="page"]) .zsh-address .zsh-top > .zsh-top-home {
+/* The active page is identified by html[data-zsh-page] (written at build time by seo-postprocess.mjs and kept current by
+   site-header.js), never by matching navigation hrefs: /research, /research/ and /research/index.html all mean "research". */
+html[data-zsh-page] .zsh-address .zsh-top > .zsh-top-home {
   display: none;
 }
 
-body:has(.myst-top-nav-item a[aria-current="page"][href="/research"]) .zsh-address .zsh-top-research,
-body:has(.myst-top-nav-item a[aria-current="page"][href="/people"]) .zsh-address .zsh-top-people,
-body:has(.myst-top-nav-item a[aria-current="page"][href="/publications"]) .zsh-address .zsh-top-publications,
-body:has(.myst-top-nav-item a[aria-current="page"][href="/teaching"]) .zsh-address .zsh-top-teaching,
-body:has(.myst-top-nav-item a[aria-current="page"][href="/news"]) .zsh-address .zsh-top-news,
-body:has(.myst-top-nav-item a[aria-current="page"][href="/join-us"]) .zsh-address .zsh-top-join-us {
+html[data-zsh-page="research"] .zsh-address .zsh-top-research,
+html[data-zsh-page="people"] .zsh-address .zsh-top-people,
+html[data-zsh-page="publications"] .zsh-address .zsh-top-publications,
+html[data-zsh-page="teaching"] .zsh-address .zsh-top-teaching,
+html[data-zsh-page="news"] .zsh-address .zsh-top-news,
+html[data-zsh-page="join-us"] .zsh-address .zsh-top-join-us {
   display: block;
 }
 

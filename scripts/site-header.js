@@ -45,4 +45,26 @@
     if (e.key === 'Escape' && isOpen()) setOpen(false, true);
   });
   window.addEventListener('popstate', function () { setOpen(false); });
+  // 3. Footer "<Page> ↑" links: the footer shows the link of the current page (html[data-zsh-page], see custom.css).
+  //    The attribute is written at build time; it is also recomputed from the address so it survives hydration and
+  //    client-side navigation. Clicking a link scrolls to the top of the CURRENT page (no navigation, no new page view).
+  var PAGES = { research: 1, people: 1, publications: 1, teaching: 1, news: 1, 'join-us': 1 };
+  function markPage() {
+    var seg = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean)[0] || '';
+    if (PAGES[seg]) root.setAttribute('data-zsh-page', seg);
+  }
+  markPage();
+  window.addEventListener('popstate', markPage);
+  ['pushState', 'replaceState'].forEach(function (k) {
+    var o = history[k];
+    history[k] = function () { var r = o.apply(this, arguments); markPage(); return r; };
+  });
+  window.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('.zsh-top a');
+    if (!a || e.defaultPrevented || e.button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, left: 0, behavior: calm ? 'auto' : 'smooth' });
+  }, true);
 })();
