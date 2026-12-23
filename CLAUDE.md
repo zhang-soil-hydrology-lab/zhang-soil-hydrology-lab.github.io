@@ -77,7 +77,7 @@ Deployment: push to `main` → `.github/workflows/deploy.yml` runs `npm ci`, `np
 - Complete author lists, each as `Last, F.` (initials), separated by ` · `; bold only `**Zhang, X.**`.
 - Titles in sentence case (keep proper nouns and acronyms such as AI); journal names in `*italics*`.
 - Every entry needs a valid DOI or publication link (`[View article](...)`). No duplicate publications; no generated References list (hidden by CSS; do not remove that rule).
-- **DOI links:** MyST turns `https://doi.org/...` links into citations labelled `FirstAuthor_Year`; if two entries share first author and year, one link can point to the other article. For such entries use `https://hdl.handle.net/<DOI>` (same target). After adding publications, check in the built `_build/html/publications/index.html` that every link equals the Markdown link (`npm run build` then compare `View article` hrefs).
+- **DOI links:** always write `[View article](https://hdl.handle.net/<DOI>)` (the DOI Foundation's resolver, same target as doi.org). MyST converts `https://doi.org/...` links into citations that need network access at build time and can show another article's link when two entries share first author and year. `npm run validate` fails if `publications.md` contains a doi.org link, a duplicate link, or a link that is not rendered exactly as written.
 
 **Research** (`research.md`)
 - Keep the three approved research directions, text left / illustration right, and the funded-project format (bold title; funder · years · `(PI)` or `(Co-PI)`). Always distinguish PI and Co-PI. Keep the sponsor logo row.

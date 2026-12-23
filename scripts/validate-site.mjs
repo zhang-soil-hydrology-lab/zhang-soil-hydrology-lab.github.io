@@ -59,6 +59,17 @@ const firstYear = (news.match(/^## (\d{4})/m) || [])[1];
 const homeFirst = (read('index.html').match(/<time datetime="(\d{4})-\d{2}">/) || [])[1];
 if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeFirst} != news.md ${firstYear}`);
 
+// publications: every article link in the built page must equal the link written in publications.md
+{
+  const md = readFileSync('publications.md', 'utf8');
+  const wanted = [...md.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m) => m[1]).filter((u) => /hdl\.handle\.net|doi\.org/.test(u));
+  const built = read('publications/index.html');
+  if (/href="https:\/\/doi\.org\//.test(md)) err('publications.md: use https://hdl.handle.net/<DOI>, not doi.org (MyST turns doi.org links into citations and can mislink)');
+  for (const u of wanted) if (!built.includes(`href="${u}"`)) err(`publications: link not rendered as written: ${u}`);
+  const dups = wanted.filter((u, i) => wanted.indexOf(u) !== i);
+  if (dups.length) err(`publications.md: duplicate links: ${[...new Set(dups)].join(', ')}`);
+}
+
 for (const f of ['sitemap.xml', 'robots.txt']) {
   if (existsSync(join(OUT, f)) && /http:\/\/localhost/.test(read(f))) err(`${f} still contains a localhost URL`);
 }
