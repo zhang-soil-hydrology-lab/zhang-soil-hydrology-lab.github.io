@@ -42,6 +42,15 @@ Xi received a grant from the [American Chemical Society](https://www.acs.org/) t
 ::::{div}
 :class: zsn-month
 
+### October
+
+[*Precision Agriculture Basics, 2nd Edition*](https://www.wiley.com/en-us/shop/general-introductory-agriculture/precision-agriculture-basics-2nd-edition-p-9780891184089#description-section), a textbook to which Xi contributed, was officially published and is now available for purchase.
+
+::::
+
+::::{div}
+:class: zsn-month
+
 ### September
 
 Xi joined the editorial board of [*The Innovation Water*](https://www.the-innovation.org/the-innovation-water).
@@ -80,6 +89,15 @@ Xi visited the [Soil Sensing and Monitoring Lab](https://soilsensingmonitoring.s
 Xi visited Mississippi State University and established a multistate research collaboration with the [Mississippi Water Resources Research Institute](https://www.wrri.msstate.edu/news_item.php?id=30).
 
 Xi co-chaired the Soil Biophysics International Workshop in Knoxville, Tennessee.
+
+::::
+
+::::{div}
+:class: zsn-month
+
+### April
+
+We welcomed **Wei Dai** to the Zhang Soil Hydrology Lab as a postdoctoral researcher.
 
 ::::
 
