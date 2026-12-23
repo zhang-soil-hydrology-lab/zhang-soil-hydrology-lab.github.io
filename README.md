@@ -6,26 +6,26 @@ Website of the Zhang Soil Hydrology Lab, Department of Biosystems Engineering an
 - **Repository:** https://github.com/zhang-soil-hydrology-lab/zhang-soil-hydrology-lab.github.io
 - **Stack:** [MyST Markdown](https://mystmd.org/) (book-theme) for six pages, plus a hand-built homepage (Home V3), deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-## Quick start (中文快速指南)
+## Quick start
 
-日常维护只需要三件事：**改文字 → 本地预览 → 推送**。
+Routine maintenance takes three steps: **edit the text, preview locally, push**.
 
-1. 只修改下面“要改哪个文件”表里对应的源文件（不要改 `_build/` 里生成的内容）。
-2. 在项目目录运行 `npm run preview`，打开 http://localhost:8123/ 检查（这是包含新首页的完整网站）。
-3. 满意后提交并推送到 `main`（也可以让 Claude Code 完成：“把改动提交并推送”）。GitHub Actions 会自动构建、检查并发布，约 2–3 分钟后网站更新。
+1. Edit only the source file listed for your task in the table below. Never edit the generated output in `_build/`.
+2. Run `npm run preview` in the project directory and check http://localhost:8123/ (the complete website, including the new homepage).
+3. When satisfied, commit and push to `main` (Claude Code can also do this: "Commit and push my changes"). GitHub Actions builds, validates and publishes the site automatically; the website updates after about 2-3 minutes.
 
-| 想做的事 | 修改的文件 |
+| Task | File to edit |
 |---|---|
-| 添加新闻 | `news.md`（最新的写在最前面；首页自动显示最新 3 条） |
-| 添加论文 | `publications.md` |
-| 添加/修改成员 | `people.md` + `images/people/` |
-| 添加科研项目 | `research.md` |
-| 修改课程 | `teaching.md` |
-| 修改招生信息 | `join-us.md` |
-| 修改首页文字或动画 | `Home_V3/web/index.html` |
-| 更换图片或 logo | 替换 `images/` 里同名文件（首页的在 `Home_V3/web/home-assets/`） |
+| Add a news item | `news.md` (newest first; the homepage shows the latest three automatically) |
+| Add a publication | `publications.md` |
+| Add or edit a lab member | `people.md` + `images/people/` |
+| Add a funded project | `research.md` |
+| Edit teaching information | `teaching.md` |
+| Edit recruitment information | `join-us.md` |
+| Edit homepage text or animation | `Home_V3/web/index.html` |
+| Replace an image or logo | Replace the file with the same name in `images/` (homepage files are in `Home_V3/web/home-assets/`) |
 
-如果发布失败：打开仓库的 **Actions** 页面，点开失败的运行，看红色步骤里的错误信息；也可以把错误贴给 Claude Code。需要回到之前的版本时，见下面 “Recover a previous version”。
+If a deployment fails, open the repository's **Actions** page, open the failed run and read the error message in the red step; you can also paste the error into Claude Code. To return to an earlier version, see "Recover a previous version" below.
 
 ## Requirements
 
