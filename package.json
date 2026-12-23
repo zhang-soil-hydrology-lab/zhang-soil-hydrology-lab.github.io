@@ -12,6 +12,6 @@
     "serve": "node scripts/serve.mjs _build/html 8123"
   },
   "devDependencies": {
-    "mystmd": "1.11.0"
+    "mystmd": "1.15.0"
   }
 }
