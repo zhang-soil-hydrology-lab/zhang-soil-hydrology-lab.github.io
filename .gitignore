@@ -122,3 +122,23 @@ pages-*/images/
 
 # Private / local files
 private/
+
+# --- Zhang Soil Hydrology Lab website ---
+node_modules/
+.claude/settings.local.json
+.claude/worktrees/
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+*.bak
+*~
+
+# local previews, screenshots, downloaded update packages
+_*_test/
+preview/
+screenshots/
+Zhang_*/
+*_Only/
+Home_V3/APPLY_WITH_CLAUDE.md
+Home_V3/preview*

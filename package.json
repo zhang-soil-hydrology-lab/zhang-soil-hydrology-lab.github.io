@@ -1,0 +1,17 @@
+{
+  "name": "zhang-soil-hydrology-lab-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zhang Soil Hydrology Lab website (MyST Markdown + Home V3 homepage), deployed to GitHub Pages.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "validate": "node scripts/validate-site.mjs",
+    "preview": "node scripts/build-site.mjs && node scripts/validate-site.mjs && node scripts/serve.mjs _build/html 8123",
+    "serve": "node scripts/serve.mjs _build/html 8123"
+  },
+  "devDependencies": {
+    "mystmd": "1.11.0"
+  }
+}

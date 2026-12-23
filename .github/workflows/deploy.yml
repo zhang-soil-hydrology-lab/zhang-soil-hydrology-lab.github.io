@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
@@ -32,35 +33,20 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24.x
+          cache: npm
 
-      - name: Install MyST Markdown
-        run: npm install -g mystmd
+      # mystmd is pinned in package.json / package-lock.json
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Build HTML Assets
-        run: myst build --html
+      # MyST build, shared header script, Home V3 homepage overlay, Lab News sync
+      # from news.md, production URL in sitemap.xml and robots.txt (see scripts/build-site.mjs)
+      - name: Build site
+        run: npm run build
 
-      # MyST has no production-URL setting for static builds; it writes the
-      # local build-server address into the sitemap and robots.txt.
-      - name: Set production URL in sitemap and robots.txt
-        run: |
-          for f in _build/html/sitemap.xml _build/html/robots.txt; do
-            if [ -f "$f" ]; then
-              sed -i -E 's#http://localhost:[0-9]+#https://zhang-soil-hydrology-lab.github.io#g' "$f"
-            else
-              echo "::warning::$f not found; skipping URL rewrite"
-            fi
-          done
-
-      - name: Verify no localhost URLs remain
-        run: |
-          status=0
-          for f in _build/html/sitemap.xml _build/html/robots.txt; do
-            if [ -f "$f" ] && grep -n 'http://localhost' "$f"; then
-              echo "::error::$f still contains a localhost URL"
-              status=1
-            fi
-          done
-          exit $status
+      # pages, navigation, links, assets, homepage news, no localhost URLs
+      - name: Validate site
+        run: npm run validate
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

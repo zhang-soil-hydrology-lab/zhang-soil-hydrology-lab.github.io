@@ -1,5 +1,6 @@
 name: build
 
+# Pull requests get the same build and validation as production, without deploying.
 on:
   pull_request:
     branches:
@@ -7,37 +8,24 @@ on:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
-  build-the-book:
+  build-the-site:
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
           node-version: 24.x
+          cache: npm
 
-      - name: Install MyST Markdown
-        run: npm install -g mystmd
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Build HTML Assets
-        run: myst build --html
+      - name: Build site
+        run: npm run build
 
-      # - name: Deploy to Netlify
-      #   uses: nwtgck/actions-netlify@v3.0
-      #   with:
-      #     publish-dir: "./_build/html"
-      #     production-branch: main
-      #     github-token: ${{ secrets.GITHUB_TOKEN }}
-      #     deploy-message: "Deploy from GitHub Actions"
-      #     enable-pull-request-comment: true
-      #     enable-commit-comment: false
-      #     overwrites-pull-request-comment: true
-      #   env:
-      #     NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      #     NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      - name: Validate site
+        run: npm run validate

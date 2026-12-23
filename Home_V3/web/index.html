@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhang Soil Hydrology Lab · University of Tennessee, Knoxville</title>
+<style>
+/* Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ */
+@font-face{font-family:Inter;src:url(./home-assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--ink:#102e3d;--teal:#086b61;--sub:#405a63;--line:#dbe4e3;--wide:min(92%,1440px);--read:min(89%,1250px)}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Inter,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{background:none;border:0;padding:0}a{text-decoration:none}
+:is(button,a):focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+a:hover,button:hover{color:var(--teal)}
+h1,h2,h3,p{margin:0}svg{vertical-align:middle;flex:none}
+header{border-bottom:1px solid var(--line)}
+.top,nav,.identity,.steps,.control,.track,.bottom,.link,.menulink{display:flex;align-items:center}
+.top{width:var(--wide);margin:auto;min-height:90px;justify-content:space-between;gap:1rem}
+.identity{gap:13px}.identity strong{display:block;font-weight:620;font-size:clamp(18px,1.58vw,25px);letter-spacing:-.045em;line-height:1.24}
+.identity small{display:block;color:var(--sub);font-size:clamp(11.3px,.94vw,14px);letter-spacing:.004em;margin-top:3px}
+nav{gap:clamp(18px,2.18vw,42px);font-size:clamp(14px,1.12vw,17px);font-weight:475;letter-spacing:-.012em}
+nav a{padding:.65rem 0;position:relative}nav a[aria-current]{color:var(--teal)}
+nav a[aria-current]:after,nav a:hover:after{content:"";position:absolute;height:2px;left:0;right:0;bottom:3px;background:var(--teal)}
+#menu{display:none}
+.intro{text-align:center;width:var(--wide);margin:clamp(42px,4.6vw,76px) auto clamp(32px,3.1vw,52px)}
+h1{font-size:clamp(38px,4.56vw,76px);font-weight:525;letter-spacing:-.058em;line-height:1.095;text-wrap:balance}
+h1 span{color:var(--teal);white-space:nowrap}
+.intro p{font-size:clamp(17px,1.39vw,22px);line-height:1.51;color:var(--sub);max-width:46em;margin:1.1em auto 0;text-wrap:balance;letter-spacing:-.016em}
+figure{width:var(--wide);margin:0 auto}
+.land{position:relative;overflow:hidden;aspect-ratio:3;background:#e5ede8}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+canvas{display:block}
+.track{justify-content:space-between;padding:0 0 0 2px;gap:1.3rem;min-height:76px;border-bottom:1px solid var(--line)}
+.steps{gap:clamp(1rem,2.15vw,2.5rem)}
+.step{position:relative;display:flex;align-items:center;gap:.54rem;font-size:clamp(14px,1.1vw,16.5px);font-weight:520;color:var(--sub);letter-spacing:-.014em;height:76px;white-space:nowrap}
+.step svg,.control svg,#menu svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.step[aria-pressed=true],.step:hover{color:var(--teal)}
+.step[aria-pressed=true]:before,.step[aria-pressed=true]:after{position:absolute;bottom:-1px;left:0;right:0;content:"";height:2.5px;background:#b6d5cd}
+.step[aria-pressed=true]:after{background:var(--teal);transform:scaleX(var(--fill,1));transform-origin:left}
+#caption{font-size:clamp(14px,1.08vw,17px);color:var(--sub);margin-left:auto;letter-spacing:-.012em;text-wrap:balance}
+.control{flex:none;justify-content:center;color:var(--teal);width:40px;height:40px;border-radius:50%;border:1px solid #b7ccc7}
+.control:hover{background:#f1f8f7}.control svg{width:18px;height:18px;stroke-width:2.2}
+.control[data-running=true] .play,.control[data-running=false] .pause{display:none}
+.info{width:var(--read);margin:clamp(3.3rem,5vw,5.4rem) auto 4.5rem;display:grid;grid-template-columns:.96fr 1fr;gap:10%}
+h2{font-size:clamp(26px,2.2vw,35px);font-weight:550;letter-spacing:-.042em;line-height:1.2;margin-bottom:1.3rem}
+.info p,.story{font-size:clamp(16px,1.2vw,18.5px);line-height:1.65;color:var(--sub);letter-spacing:-.012em}
+.info p+p{margin-top:.85em}
+.link{width:max-content;max-width:100%;gap:.58rem;color:var(--teal);font-weight:540;margin-top:1.32rem;font-size:.98rem}
+.link:after{content:"→";font-size:1.25em}.link:hover{text-decoration:underline;text-underline-offset:4px}
+.story{display:grid;grid-template-columns:5.7rem auto;gap:.84rem;margin-bottom:.98em}
+time{font-size:.86em;font-weight:530;color:var(--teal);padding-top:.1rem}
+.bottom{width:var(--read);margin:0 auto;border-top:1px solid var(--line);padding:2.1rem 0 3rem;align-items:flex-start;justify-content:space-between;color:var(--sub);font-size:.94rem;line-height:1.68;gap:1.5rem}
+.bottom b{font-weight:620;color:var(--ink)}.bottom a{color:var(--teal);white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+dialog{width:min(660px,93vw);max-height:83vh;padding:0;color:var(--ink);border:none;background:white;box-shadow:0 15px 90px #0002;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(6 29 33/.53)}body:has(dialog[open]){overflow:hidden}
+.paneltop{position:sticky;top:0;background:white;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;border-bottom:1px solid var(--line);color:var(--teal);font-size:.87rem;font-weight:540}
+#close{font-size:1.7rem;font-weight:350;line-height:1.2;width:36px}
+#sheet{padding:1.8rem 6% 2.6rem}#sheet h3{font-size:1.13rem;margin-top:1.25rem;font-weight:590;letter-spacing:-.02em}
+#sheet p{margin:.45rem 0;color:var(--sub)}#sheet a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:990px){.top{min-height:76px;position:relative}#menu{display:block;padding:9px}nav{display:none;position:absolute;top:100%;background:white;right:0;left:0;z-index:4;padding:1rem 0 1.5rem;gap:.1rem 2rem;border-bottom:1px solid var(--line)}nav.open{display:grid;grid-template-columns:repeat(2,1fr)}nav a{justify-self:start;font-size:1rem}
+.track{display:grid;grid-template-columns:1fr auto;gap:.38rem 1rem;padding-bottom:1rem}.step{height:58px}.control{grid-area:1/2;width:36px;height:36px}#caption{grid-column:1/-1;margin:5px 0 0}
+.info{gap:6%}.story{grid-template-columns:1fr;gap:.12rem}
+}
+@media(max-width:760px){:root{--wide:91%;--read:89%}.identity>svg{width:40px;height:43px}.identity{gap:9px}.intro{margin:2.3rem auto 1.7rem}h1{font-size:clamp(36px,6.75vw,44px);letter-spacing:-.049em}.intro p{font-size:1rem;max-width:34em}.land{aspect-ratio:2.05}.info{grid-template-columns:1fr;gap:2.6rem;margin:2.4rem auto 3rem}.info h2{margin-bottom:1rem}.story{grid-template-columns:5.2rem auto;gap:.75rem}figure{width:100%}.track{width:var(--read);margin:auto}
+.bottom{display:block;font-size:.845rem}.bottom a{display:block;text-align:right;margin-top:.75rem}}
+@media(max-width:550px){.land{aspect-ratio:1.58}.steps{justify-content:space-between;gap:.45rem}.step{font-size:clamp(12px,3.41vw,15px);gap:.24rem;letter-spacing:-.025em}.step svg{display:none}.track{gap:.5rem .85rem}.intro p{text-wrap:pretty;line-height:1.5;margin-top:1rem}.control{width:32px;height:32px}#caption{min-height:3em;line-height:1.5}h1{font-size:clamp(32px,8.66vw,40px)}.identity small{font-size:10.6px}.top{min-height:69px}.identity strong{font-size:clamp(15.6px,4.65vw,19px)}.identity>svg{width:34px}.story{display:block}time{display:block;margin-bottom:.25em}.bottom{font-size:.825rem}}
+@media(max-width:355px){.identity small{font-size:9.4px}.identity{gap:6px}.top{gap:0}.track{gap:.25rem .48rem}.control{width:29px;height:29px}.steps{gap:.25rem}#menu{padding:5px}.intro p{font-size:.94rem}}
+.logo{display:block;width:64px;height:64px;object-fit:contain}
+.identity{gap:11px}.top{min-height:96px}
+h1{font-size:clamp(36px,4.39vw,72px);font-weight:530;letter-spacing:-.054em}
+.intro{margin:clamp(39px,4vw,68px) auto clamp(30px,2.95vw,50px)}
+.intro p{margin:.79em auto 0;font-size:clamp(18px,1.63vw,25px);line-height:1.38;letter-spacing:-.021em}
+#caption{font-size:clamp(14px,1.08vw,17px);text-align:right;line-height:1.45}
+.step{font-size:clamp(13.8px,1.08vw,16.5px);gap:.41rem}
+.steps{gap:clamp(17px,1.9vw,33px)}.track{gap:1.04rem}
+#flow{position:absolute}
+#magnify{display:flex;align-items:center;gap:.45rem;position:absolute;right:14px;bottom:14px;background:#0a2936cf;border:1px solid #ffffff87;color:white;padding:.46rem .83rem;font-size:13px;line-height:1.5;border-radius:50px;font-weight:480}
+#magnify:hover{background:#0e4545}#magnify:focus-visible{outline-color:#fff}
+#magnify[aria-pressed=true] .plus{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1130px){
+.track{display:grid;grid-template-columns:1fr auto;gap:.38rem 1rem;padding-bottom:1rem}.step{height:58px}.control{grid-area:1/2;width:36px;height:36px}#caption{grid-column:1/-1;margin:5px 0 0;text-align:left}
+.steps{gap:3vw}.step{font-size:14px}
+}
+@media(max-width:990px){.logo{width:52px;height:52px}.top{min-height:79px}h1{font-size:4.46vw}}
+@media(max-width:785px){.step svg{display:none}.step{font-size:13.5px}.steps{gap:2.3vw}.track{gap:.35rem .7rem}h1{font-size:clamp(28px,6.5vw,42px);line-height:1.1}h1 span{display:block}.intro{margin:2.15rem auto 1.65rem}.intro p{max-width:28em;font-size:17px;text-wrap:balance}.identity{gap:8px}.logo{width:48px;height:48px}}
+@media(max-width:640px){
+ .steps{display:grid;grid-template-columns:.87fr 1.15fr;gap:0 .6rem;align-items:center}.step{width:100%;height:41px;justify-content:start;font-size:clamp(12px,3.27vw,14.5px);letter-spacing:-.02em}
+ .track{padding-top:.48rem;column-gap:.48rem;align-items:center}.step[aria-pressed=true]:after,.step[aria-pressed=true]:before{bottom:2px;height:2px}
+ .control{width:34px;height:34px}#caption{min-height:2.95em;font-size:14px}
+ #magnify{font-size:11px;right:8px;bottom:8px;padding:.29rem .54rem;gap:.28rem}#magnify svg{width:14px;height:14px}
+ .top{min-height:72px}.logo{width:44px;height:44px}
+ .intro p{font-size:clamp(15.4px,3.96vw,17px);line-height:1.46}
+ h1{font-size:clamp(27px,8.05vw,39px)}.land{aspect-ratio:1.45}
+}
+@media(max-width:380px){.step{font-size:11.35px}.track{width:93%;column-gap:.36rem}.logo{width:39px;height:39px}.steps{gap:0 .45rem}.control{width:29px;height:29px}}
+
+/* Site refinements (header and homepage spacing) */
+@media(min-width:991px){.intro{margin-top:calc(clamp(39px,4vw,68px) - 18px)}}
+.info>section{display:flex;flex-direction:column;min-width:0}
+.info>section>:nth-last-child(2){margin-bottom:1.32rem}
+.info>section>.link{margin-top:auto}
+</style><link rel="icon" href="./home-assets/root-x.webp"></head>
+<body id="home">
+<header><div class="top">
+<a class="identity" href="#home" aria-label="Zhang Soil Hydrology Lab home"><img class="logo" width="64" height="64" src="./home-assets/root-x.webp" alt=""><div><strong>Zhang Soil Hydrology Lab</strong><small>University of Tennessee, Knoxville</small></div></a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M2 5H22M2 12H22M2 19H22"/></svg></button>
+<nav id="links"><a href="#home" aria-current="page">Home</a><a href="./research/">Research</a><a href="./people/">People</a><a href="./publications/">Publications</a><a href="./teaching/">Teaching</a><a href="./news/">News</a><a href="./join-us/">Join Us</a></nav>
+</div></header>
+<main>
+<section class="intro"><h1>Beneath the Surface, <span>Shaping Life Above</span></h1>
+<p>How soil and hydrologic processes shape terrestrial ecosystems</p></section>
+<figure aria-describedby="longdesc" aria-label="An animated conceptual cross section of a forested watershed">
+<div class="land"><img class="layer" alt="A wooded hillslope and a stream above soil, roots and fractured bedrock." src="./home-assets/valley.webp"><canvas class="layer" id="flow" aria-hidden="true"></canvas>
+<button type="button" id="magnify" aria-pressed="false" title="Toggle the soil pore inset"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg><span>Pore view</span></button></div>
+<figcaption class="track"><div class="steps" role="group" aria-label="Choose a process to explore">
+<button class="step" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M6 14a4 4 0 0 1-.8-7.9A6.3 6.3 0 0 1 17 7a3.5 3.5 0 0 1 1 7M7 17l-1 3M13 15l-1 4M18 17l-1 3"/></svg>Rainfall</button>
+<button class="step" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 7H22M2 12h4m12 0h4M2 17h4m12 0h4M12 3v18m-4-4 4 4 4-4"/></svg>Infiltration</button>
+<button class="step" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 8q2-3 5 0t5 0t5 0t5 0M2 13q2-3 5 0t5 0t5 0t5 0M2 18q2-3 5 0t5 0t5 0t5 0"/></svg>Groundwater</button>
+<button class="step" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 20Q5 13 14 9M7 15C4 6 15 7 20 3Q20 20 7 15ZM3 8A10 10 0 0 1 11 2M12 22Q18 22 22 15M21 19L22 15 18 16"/></svg>Ecosystem Feedbacks</button>
+</div><p id="caption">How much rain reaches the forest floor?</p>
+<button class="control" data-running="true" aria-label="Pause animation"><svg viewBox="0 0 24 24" class="pause"><path d="M8 5V19M16 5V19"/></svg><svg viewBox="0 0 24 24" class="play"><path d="M6 4L19 12 6 20Z"/></svg></button>
+</figcaption><p class="sr" id="longdesc">Illustrative processes at different spatial and time scales. Rain falls through a canopy. Water enters soil pores and groundwater moves toward the stream. In Ecosystem Feedbacks, blue paths show root water uptake and transpiration. Gold paths show carbon dioxide entering leaves and returning to the air through soil respiration. A magnified root and microbial activity illustrate how soil aggregates and pore spaces change over time. Not a measured simulation.</p></figure>
+<section class="info"><section><h2>Our Research</h2><p>From pores to landscapes, we study how the soil physical environment, subsurface hydrology, and biogeochemical processes influence one another.</p>
+<p>We combine field experiments, environmental sensing, process-based modeling, and data science to predict how these feedbacks shape ecosystem function and resilience.</p><a class="link" href="./research/">From pores to landscapes</a></section>
+<section><h2>Lab News</h2>
+<!-- LAB-NEWS:BEGIN -->
+<div class="story"><time datetime="2026-11">Nov 2026</time><span>The American Chemical Society funded our study of how microplastics are transported through the soil–groundwater system.</span></div>
+<div class="story"><time datetime="2026-09">Sep 2026</time><span>Xi joined the editorial board of <i>The Innovation Water</i>.</span></div>
+<div class="story"><time datetime="2026-08">Aug 2026</time><span>We welcomed Owen Allen as an undergraduate research assistant.</span></div>
+<!-- LAB-NEWS:END -->
+<a class="link" href="./news/">All news</a></section></section></main>
+<footer class="bottom"><div><b>Zhang Soil Hydrology Lab</b><br>Department of Biosystems Engineering and Soil Science<br>University of Tennessee, Knoxville<br>Knoxville, Tennessee, USA</div><a href="#home">Home ↑</a></footer>
+<script>
+const $=s=>document.querySelector(s), steps=[...document.querySelectorAll('.step')], ctl=$('.control'), fig=$('.land'), canvas=$('#flow'), ctx=canvas.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const questions=[$('#caption').textContent,'Which pores carry water past the roots?','How do groundwater and surface water interact?', 'How do roots and microbes reshape water and carbon cycles?'];
+let seed=7987;
+function rng(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const wetland=[[0,323],[160,313],[300,337],[540,321],[787,342],[1060,363],[1220,373],[1330,416],[1730,419],[1800,383],[1920,377],[2172,353]];
+function surface(x){
+ for(let i=1;i<wetland.length;i++){let [a,b]=wetland[i-1],[c,d]=wetland[i];if(x<=c)return b+(d-b)*(x-a)/(c-a)}return 350;
+}
+const rain=Array.from({length:480},()=>{let x=rng()*2172;return {x,y:surface(x),offset:rng(),len:9+rng()*21,speed:1.1+rng()*.86,w:.9+rng()*1.9}});
+function river(path){
+ let p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',path);let len=p.getTotalLength();
+ return Array.from({length:241},(_,i)=>p.getPointAtLength(i/240*len))
+}
+const rootLines=[
+'M95 317 Q99 370 149 392 T160 501 L190 571 218 625',
+'M250 327 C239 367 294 373 288 402 S250 447 281 496 Q314 538 312 569',
+'M399 329 Q398 361 376 383 T358 417 Q366 438 346 462 T368 529 L450 587 472 626',
+'M546 320 Q530 347 547 380 T554 424 Q549 465 570 488 T600 571 L665 603',
+'M626 332 Q620 370 658 390 T678 436 Q715 470 671 528 L663 550 690 579 730 618 782 632',
+'M725 331 Q712 364 736 402 Q753 429 740 448 T762 509 L776 545 847 591',
+'M826 342 Q833 376 863 403 T874 446 Q861 476 909 513 L926 555 991 614',
+'M964 352 Q987 370 966 397 T968 447 Q969 472 1010 493 Q1040 526 1047 583 L1092 635',
+'M1052 361 Q1048 394 1085 413 T1105 460 Q1094 490 1143 513 L1171 558 1208 604',
+'M1161 370 Q1132 405 1166 437 T1184 474 Q1183 524 1214 544 L1250 580',
+'M1246 379 Q1234 403 1252 424 T1270 478 Q1270 504 1310 520 L1339 548',
+'M1816 381 Q1806 417 1775 435 Q1752 457 1776 481 L1747 523 1708 542',
+'M1959 368 Q1965 402 1927 431 T1925 477 Q1914 513 1885 550 T1871 606',
+'M2097 358 Q2111 389 2071 436 T2031 504 L2005 536 1992 593'
+].map(river);
+const rockLines=[
+'M0 651 Q133 661 248 634 L352 646 412 651 Q566 703 708 685 L784 698 922 659 1020 672 Q1151 685 1270 676 L1332 647 1377 593 1438 552 1475 496',
+'M60 555 L212 622 325 607 407 611 466 635 570 660 694 657 768 626 858 613 980 629 1092 635 1208 604 1291 553 1341 552 1425 499',
+'M2172 612 L1988 633 1917 641 1847 658 1724 670 1648 646 1602 602 1562 564 1556 510',
+'M2172 538 L2066 567 1967 607 1872 606 1778 601 1691 565 1653 540 1628 489',
+'M380 502 Q453 496 548 538 T759 574 Q881 585 1015 537 T1193 510 Q1263 494 1313 463 L1350 449',
+'M625 468 C686 518 748 487 839 520 S960 571 1042 563 L1119 576 1206 550 1285 516 1349 485'
+].map(river);
+let W,H,scale,left;
+function size(){W=fig.clientWidth;H=fig.clientHeight;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);scale=Math.max(W/2172,H/724);left=(W-2172*scale)/2;ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*left,dpr*(H-724*scale)/2);ctx.lineCap='round';ctx.lineJoin='round';displaced=-1;paint()}
+const tau=Math.PI*2,clamp=x=>Math.max(0,Math.min(1,x));
+function circle(x,y,r,col,opacity){ctx.fillStyle=col;ctx.globalAlpha=opacity;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+function seg(line,a,b,width,color,op){
+ a=Math.max(0,Math.floor(a));b=Math.min(240,Math.floor(b));if(b<=a)return;
+ ctx.lineWidth=width;ctx.strokeStyle=color;ctx.globalAlpha=op;ctx.beginPath();ctx.moveTo(line[a].x,line[a].y);for(let k=a+1;k<=b;k++)ctx.lineTo(line[k].x,line[k].y);ctx.stroke()
+}
+function water(lines,t,opacity,rocks){
+ if(opacity<.01)return;
+ lines.forEach((l,i)=>{
+ const s=rocks?1.28:1;
+ seg(l,0,240,7*s,'#003242',.24*opacity);
+ seg(l,0,240,2.6*s,'#95f3f5',.50*opacity);
+ let count=rocks?6:2;
+ for(let j=0;j<count;j++){
+ const f=(t/(rocks?10.5+i*.4:3.15+(i%4)*.33)+i*.319+j/count)%1;
+ let k=Math.floor(240*f),alpha=opacity*clamp((1-f)*13)*clamp(f*15),p=l[k];
+ seg(l,k-(rocks?11:27),k,4*s,'#52f4ff',alpha*.4);
+ seg(l,k-(rocks?4:11),k,3.1*s,'#d9ffff',alpha*.78);
+ circle(p.x,p.y,8*s,'#1fc8ef',alpha*.24);
+ circle(p.x,p.y,3.8*s,'#edffff',alpha);
+ }
+ })
+}
+// The geometry below is illustrative. Different biological and physical timescales are compressed.
+const aqua='#84f4ff',gold='#ffda82', ivory='#fff2ba';
+const uptake=[
+'M224 501 Q264 450 327 424 T431 362 Q481 351 496 306 C504 210 469 178 395 125 L310 82',
+'M423 560 Q458 500 462 427 T502 321 Q528 263 558 216 T665 116 L785 96',
+'M736 468 Q686 416 628 403 Q564 394 523 322 Q502 279 500 196 L536 102 598 44',
+'M582 552 Q563 485 540 436 T509 334 Q493 288 518 192 L492 122 456 69'
+].map(river);
+const carbonIn=['M1192 55 C1068 43 1020 126 844 136','M1097 167 C985 170 894 235 755 200'].map(river);
+const nearRoots=river('M687 331 C715 299 672 261 706 224');
+const carbonOut=['M937 355 C919 300 982 280 939 207','M1110 366 C1085 329 1163 287 1132 236','M322 310 C300 256 361 261 326 197'].map(river);
+const vapour=['M141 196 C193 145 96 90 155 13','M265 130 Q227 91 281 13','M574 134 C630 101 560 55 592 12','M742 132 Q705 102 748 18','M854 98 Q901 62 853 4'].map(river);
+function pulse(line,tm,amount,hue,alpha,wide,arrow=false){
+ if(alpha<.01)return;
+ const w=wide?5:3.65;
+ seg(line,0,240,w+4,'#102e38',alpha*.38);seg(line,0,240,w,hue,alpha*.57);
+ for(let i=0;i<amount;i++){
+ let f=(tm+i/amount)%1,k=Math.floor(f*240),p=line[k],op=clamp(9*f)*clamp(10*(1-f))*alpha;
+ seg(line,k-28,k,w+1,hue,op);seg(line,k-12,k,2.8,'#fff',op);
+ circle(p.x,p.y,12,hue,.21*op);circle(p.x,p.y,5,hue,op);circle(p.x,p.y,2.8,'white',op)
+ }
+ if(arrow){
+ const e=line[225],b=line[207];
+ ctx.save();ctx.translate(e.x,e.y);ctx.rotate(Math.atan2(e.y-b.y,e.x-b.x));ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(-15,-10);ctx.lineTo(-12,0);ctx.lineTo(-15,10);ctx.closePath();ctx.globalAlpha=alpha;ctx.fillStyle=hue;ctx.fill();ctx.restore()
+ }
+}
+function label(str,x,y,hue,amt=1){
+ const font=Math.max(19,Math.min(33,Math.max(10.7,Math.min(14,W/92))/scale));
+ ctx.save();ctx.font='560 '+font+'px Inter, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=amt;
+ const w=ctx.measureText(str).width+font*1.38,h=font*1.82;
+ ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,h*.31);ctx.fillStyle='rgba(6,30,35,.84)';ctx.fill();
+ ctx.fillStyle=hue;ctx.fillText(str,x,y+.04*font);ctx.restore()
+}
+// Organic soil aggregates built from individual grains, with a connected central pore.
+function aggregate(n,angle){
+ const q=document.createElement('canvas');q.width=q.height=206;
+ const g=q.getContext('2d');g.translate(103,103);g.rotate(angle);
+ const colors=['#b8703f','#cb8751','#82432a','#e2a567','#9d5536','#7c432b','#683a26'];
+ for(let i=0;i<155;i++){
+ let a=rng()*tau,d=Math.sqrt(rng())*64,x=Math.cos(a)*d,y=Math.sin(a)*d*.87,r=3+18*rng();
+ g.save();g.translate(x,y);
+ let grd=g.createRadialGradient(-r*.33,-r*.47,r*.08,0,0,r);
+ grd.addColorStop(0,colors[Math.floor(rng()*colors.length)]);grd.addColorStop(.77,n%2?'#633c2c':'#78442a');grd.addColorStop(1,'#39231e');
+ g.fillStyle=grd;g.beginPath();
+ for(let j=0;j<10;j++){let b=tau*j/10,rr=r*(.83+rng()*.23);g.lineTo(rr*Math.cos(b),rr*Math.sin(b))}g.closePath();g.fill();
+ for(let m=0;m<9;m++){g.fillStyle=m%2?'#2118106e':'#f7ca8c71';g.fillRect((rng()-.5)*r,(rng()-.5)*r,1+rng(),1+rng())}
+ g.restore()
+ }
+ return q
+}
+const lumps=[[62,48,116],[213,42,69],[316,10,54],[467,75,128],[27,225,95],[170,190,63],[375,205,90],[511,255,85],[43,374,109],[203,352,81],[404,388,110],[223,516,117],[329,490,44]].map(([x,y,r],i)=>({x,y,r,s:aggregate(i,rng()*tau)}));
+const pore=river('M294 -30 C240 73 355 135 258 260 C208 323 350 362 296 451 L340 547');
+const hypha=['M-20 22 C70 62 173 88 178 173 Q183 223 233 258 L246 310','M172 143 Q150 177 104 186 T63 250','M196 222 Q196 280 138 292 L100 337','M229 252 Q262 252 282 283 L296 316','M110 79 Q103 103 119 133'].map(river);
+function poreScene(tm,bio){
+ const growth=(1-Math.cos(tau*tm/12))*.5*bio;
+ ctx.fillStyle='#251e1c';ctx.fillRect(0,0,500,500);
+ const wobble=Math.sin(tm*.95);
+ seg(pore,0,240,88+9*wobble-23*growth,'#0e505c',1);seg(pore,0,240,55+8*wobble-15*growth,'#167b86',.8);
+ for(let i=0;i<62;i++){
+ const k=Math.floor(240*((tm*.19+rngFixed[i])%1)),p=pore[k];circle(p.x+Math.sin(i*14)*24,p.y,1.3+(i%3),aqua,.66)
+ }
+ lumps.forEach(({x,y,r,s},i)=>{
+  const side=x<265?1:-1;
+  ctx.save();ctx.translate(x+(i%3+1)*side*growth*8,y+Math.sin(i*8)*growth*17);ctx.rotate(Math.sin(i*21)*growth*.28);
+  const rad=r*1.31;ctx.drawImage(s,-rad,-rad,rad*2,rad*2);ctx.restore()
+ });
+ for(let i=0;i<34;i++){
+  const c=Math.sin(i*8.39),x=200+Math.sin(i*7.44)*67,y=123+rngFixed[i]*264;
+  const x1=x+(220-x)*growth*.64,y1=y+(262-y)*growth*.53;
+  circle(x1,y1,3+(i%7),'#c48c58',.94);circle(x1-1,y1-1,2,'#efbe80',.74);
+  if(bio>0&&i%3===0){ctx.strokeStyle=ivory;ctx.lineWidth=1.7;ctx.globalAlpha=.63*growth;ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(x1+24*c,242,214,261);ctx.stroke()}
+ }
+ pulse(pore,tm/4.8,4,aqua,.93,true,true);
+ hypha.forEach((h,i)=>{
+   let end=(i?.41:.91)+growth*(i?.59:.09);
+   for(let k=0;k<end*240;k+=3){
+    let thickness=(i?9:23)*(1-k/260);
+    seg(h,k,k+4,thickness,'#f5b86a',1)
+   }
+ });
+ if(bio>.02){
+ for(let j=0;j<25;j++){
+  const x=214+Math.cos(j*8.65)*(29+rngFixed[j]*68)+Math.cos(j+tm)*4,y=239+Math.sin(j*8.65)*(32+rngFixed[j+1]*63)+Math.sin(j+tm)*3;
+  ctx.save();ctx.globalAlpha=bio;ctx.translate(x,y);ctx.rotate(j*.81+.21*Math.sin(tm+j));ctx.lineWidth=5;ctx.strokeStyle=j%3?'#c9da75':gold;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(4,0);ctx.stroke();ctx.restore()
+ }
+ for(let i=0;i<14;i++){
+    let u=(i/14+tm*.32)%1;circle(218+Math.cos(i*5.2)*u*80,248+Math.sin(i*5.2)*u*88,3,ivory,bio*(1-u))
+ }
+ }
+}
+const rngFixed=Array.from({length:64},rng);
+const magnify=$('#magnify');
+let forced=null,view=false,displaced=-1,prevW=0;
+function lens(tm,alpha,bio){
+ if(alpha<=.01)return;
+ const compact=W<705;
+ let r=compact?178:207, x=compact?((W*.77-left)/scale):1738,y=compact?332:353;
+ if(W<435){r=157;y=347}
+ let px=compact?(W*.45-left)/scale:1120,py=433;
+ ctx.save();ctx.globalAlpha=alpha;ctx.lineWidth=3;ctx.strokeStyle='white';ctx.beginPath();ctx.arc(px,py,23,0,tau);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(px+22,py-6);ctx.lineTo(x,y);ctx.stroke();
+ ctx.translate(x,y);ctx.scale(.65+.35*alpha,.65+.35*alpha);ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.lineWidth=9;ctx.strokeStyle='#f7faf5';ctx.shadowColor='#061c20ad';ctx.shadowBlur=14;ctx.stroke();ctx.shadowBlur=0;ctx.clip();
+ ctx.scale(r/250,r/250);ctx.translate(-250,-250);poreScene(tm,bio);ctx.restore();
+ label(bio>.45?'Soil aggregation':'Pore network',x,y+r+39,'white',alpha)
+}
+function feedback(tm,opacity){
+ if(opacity<.01)return;
+ const compact=W<705;
+ uptake.forEach((l,i)=>pulse(l,tm/(4.4+i*.38)+i*.4,4,aqua,opacity,true,true));
+ vapour.forEach((l,i)=>pulse(l,tm/2.7+i*.49,2,aqua,.88*opacity,false,true));
+ carbonIn.forEach((l,i)=>pulse(l,tm/3.1+i*.25,2,gold,opacity,true,true));
+ carbonOut.forEach((l,i)=>pulse(l,tm/2.8+i*.6,2,gold,opacity,false,true));
+ if(compact)pulse(nearRoots,tm/2.6,2,gold,opacity,false,true);
+ label('Root uptake',compact?453:530,606,aqua,opacity);
+ label('Transpiration',compact?426:342,86,aqua,opacity);
+ label('CO₂ uptake',compact?802:1048,94,gold,opacity);
+ label('Soil respiration',compact?634:1038,compact?308:281,gold,opacity)
+}
+
+let t=1.25,running=!reduce.matches,vis=true,last=0,loop=0,old=-1;
+const times=[0,7,16,24,40];
+magnify.onclick=()=>{forced=!view;paint()};
+function camera(a){
+ const ratio=.5-.37*a;
+ if(displaced===ratio&&prevW===W)return;
+ prevW=W;displaced=ratio;
+ left=(W-2172*scale)*ratio;
+ $('.land img').style.objectPosition=(ratio*100)+'% 50%';
+ const dpr=Math.min(devicePixelRatio||1,2);ctx.setTransform(dpr*scale,0,0,dpr*scale,dpr*left,dpr*(H-724*scale)/2)
+}
+function paint(){
+ const now=t%40,phase=now<7?0:now<16?1:now<24?2:3;
+ const sec=now-times[phase], progress=sec/(times[phase+1]-times[phase]);
+ if(old!==phase){
+ old=phase;forced=null;steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(phase===i)));$('#caption').textContent=questions[phase];
+ }
+ steps[phase].style.setProperty('--fill',running?progress:1);
+ const transition=clamp(sec/1.0);
+ function weight(n){return (n===phase?transition:n===(phase+3)%4?1-transition:0)}
+ const showRain=weight(0)+.06*weight(1),showRoot=weight(1)+.14*weight(0)+.10*weight(2),showRock=weight(2)+.17*weight(1);
+ const eco=weight(3);
+ camera(W<705?eco*eco*(3-2*eco):0);
+ ctx.clearRect(-10,-10,2200,755);
+ const key=phase===3||phase===1;
+ const fade=forced===null?(key?clamp((sec-.72)*2)*clamp((1-progress)*(phase===3?19:12)):0):Number(forced);
+ if(view!==(fade>.01)){
+   view=fade>.01;magnify.setAttribute('aria-pressed',String(view));magnify.querySelector('span').textContent=view?'Hide detail':'Pore view'
+ }
+ const sun=ctx.createRadialGradient(1600,30,0,1600,30,720);
+ sun.addColorStop(0,'rgba(255,242,181,.21)');sun.addColorStop(1,'rgba(255,242,181,0)');
+ ctx.globalAlpha=(.64+.36*Math.cos(t*.94))*(1-showRain);ctx.fillStyle=sun;ctx.fillRect(880,0,1300,427);
+ ctx.fillStyle='#164764';ctx.globalAlpha=showRain*.105;ctx.fillRect(0,0,2172,724);
+ 
+ if(showRain>.01){
+ for(const r of rain){
+ let ft=(t*r.speed+r.offset)%1, y=(r.y+50)*ft-36,x=r.x+(r.y-y)*.135;
+ if(y<r.y){ctx.globalAlpha=showRain*(.48+.11*r.w)*clamp(y/42);ctx.lineWidth=r.w;ctx.strokeStyle='#e5faff';ctx.beginPath();ctx.moveTo(x+.135*r.len,y-r.len);ctx.lineTo(x,y);ctx.stroke()}
+ else{let k=(y-r.y)/14;circle(r.x,r.y-2,3+k*3,'white',.62*showRain*(1-k))}
+ }
+ }
+ water(rootLines,t,showRoot,false);water(rockLines,t,showRock,true);
+ for(let i=0;i<24;i++){
+ let a=(t*.47+.618*i)%1, sy=394+(i%7)*4,x=1421+(i*41)%172+Math.sin(i*7)*34*a;
+ ctx.globalAlpha=.7*Math.sin(a*Math.PI);ctx.lineWidth=1.7+.6*(i%3);ctx.strokeStyle='#edffff';ctx.beginPath();ctx.moveTo(x,sy);ctx.quadraticCurveTo(x+9,sy-2,x+14+i%13,sy);ctx.stroke();
+ }
+ for(let i=0;i<10;i++){
+ let a=(t*.4+.233*i)%1;ctx.strokeStyle='#b2faff';ctx.globalAlpha=(.25+.6*showRock)*(1-a);ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(1380+i*30,423+9*(i%3),5+a*29,1+a*4,0,0,tau);ctx.stroke()
+ }
+ ctx.globalAlpha=1;
+ feedback(t,eco);lens(t,fade,eco);
+ ctx.globalAlpha=1
+}
+function tick(ts){loop=0;if(!running||!vis||document.hidden)return;if(!last)last=ts-36;if(ts-last>=32){t+=Math.min(.085,(ts-last)/1000);last=ts;paint()}loop=requestAnimationFrame(tick)}
+function sync(){ctl.dataset.running=String(running);ctl.setAttribute('aria-label',running?'Pause animation':'Play animation');ctl.title=ctl.getAttribute('aria-label');if(loop)cancelAnimationFrame(loop);loop=0;last=0;paint();if(running&&vis&&!document.hidden)loop=requestAnimationFrame(tick)}
+steps.forEach((b,i)=>b.onclick=()=>{t=times[i]+1.48;forced=null;sync()});
+ctl.onclick=()=>{running=!running;sync()};
+reduce.addEventListener('change',()=>{running=!reduce.matches;sync()});
+new ResizeObserver(size).observe(fig);size();sync();
+new IntersectionObserver(entries=>{vis=entries[0].isIntersecting;sync()}).observe(fig);document.addEventListener('visibilitychange',sync);
+const nav=$('#links'),menu=$('#menu');
+function closeNav(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(nav.classList.toggle('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});
+nav.addEventListener('click',closeNav);
+</script></body></html>

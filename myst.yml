@@ -1,18 +1,30 @@
+# See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
   title: Zhang Soil Hydrology Lab
-  # authors:
-  #   - name: Author Name
+  description: Understanding how dynamic soil physical environments and subsurface hydrologic processes shape ecosystem functions across scales.
+  keywords:
+    - environmental soil physics
+    - soil hydrology
+    - vadose zone
+    - critical zone
+    - soil structure
+    - subsurface flow and transport
+    - ecohydrology
+    - biogeochemistry
   copyright: '2026'
   exclude:
     - _build
+    - node_modules
+    - Home_V3
+    - CLAUDE.md
     - Thumbs.db
     - .DS_Store
     - '**.ipynb_checkpoints'
     - CONDUCT.md
     - CONTRIBUTING.md
     - README.md
-  github: zhang-soil-hydrology-lab/zhang-soil-hydrology-lab.github.io
+    - images/README.md
   toc:
     - file: index.md
     - file: research.md
@@ -22,13 +34,34 @@ project:
     - file: news.md
     - file: join-us.md
 site:
+  title: Zhang Soil Hydrology Lab
+  nav:
+    - title: Home
+      url: /index.html
+    - title: Research
+      url: /research
+    - title: People
+      url: /people
+    - title: Publications
+      url: /publications
+    - title: Teaching
+      url: /teaching
+    - title: News
+      url: /news
+    - title: Join Us
+      url: /join-us
   options:
-    logo: logo.png
-    logo_dark: logo.png
-    favicon: fav.ico
+    logo: Home_V3/web/home-assets/root-x.webp
+    favicon: images/brand/favicon.png
+    logo_text: Zhang Soil Hydrology Lab
+    hide_toc: true
+    hide_outline: true
+    hide_authors: true
+    hide_footer_links: true
+    hide_search: true
     folders: true
     style: custom.css
     # analytics_google: G-XXX
   template: book-theme
   parts:
-    primary_sidebar_footer: ''
+    footer: lab-footer.md
