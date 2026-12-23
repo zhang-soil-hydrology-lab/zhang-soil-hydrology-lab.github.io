@@ -29,6 +29,6 @@ node('scripts/sync-home-news.mjs', 'news.md', `${OUT}/index.html`, '3');
 for (const f of ['sitemap.xml', 'robots.txt']) {
   const p = `${OUT}/${f}`;
   if (!existsSync(p)) { console.warn(`build-site: warning: ${p} not found, URL rewrite skipped`); continue; }
-  writeFileSync(p, readFileSync(p, 'utf8').replace(/http:\/\/localhost:\d+/g, SITE_URL));
+  writeFileSync(p, readFileSync(p, 'utf8').replace(/http:\/\/(?:localhost(?::\d+)?|pre\.render)/g, SITE_URL));
 }
 console.log(`\nbuild-site: done -> ${OUT}`);

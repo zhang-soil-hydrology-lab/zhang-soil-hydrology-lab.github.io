@@ -71,7 +71,10 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
 }
 
 for (const f of ['sitemap.xml', 'robots.txt']) {
-  if (existsSync(join(OUT, f)) && /http:\/\/localhost/.test(read(f))) err(`${f} still contains a localhost URL`);
+  if (!existsSync(join(OUT, f))) continue;
+  const urls = [...read(f).matchAll(/https?:\/\/[^\s<"']+/g)].map((m) => m[0]);
+  const bad = urls.filter((u) => !/^(https:\/\/zhang-soil-hydrology-lab\.github\.io|https?:\/\/www\.(sitemaps|robotstxt|w3)\.org)/.test(u) && !/\.w3\.org/.test(u));
+  if (bad.length) err(`${f} contains non-production URLs: ${[...new Set(bad)].slice(0, 3).join(', ')}`);
 }
 
 // production assets referenced by the CSS/HTML of the MyST pages are checked by checkLinks; check key files
