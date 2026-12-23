@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as S from './seo-data.mjs';
+import { parsePublications } from './publications-data.mjs';
 
 const OUT = process.argv[2] || '_build/html';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -18,7 +19,11 @@ const analyticsTag = `<!-- zsh-site-analytics --><script>${analytics.replace('__
 
 const guardSrc = readFileSync(new URL('./site-seo-guard.js', import.meta.url), 'utf8').trim();
 if (guardSrc.includes('</script')) fail('site-seo-guard.js must not contain </script');
-const guardTag = (page) => `<!-- zsh-seo-guard --><script>${guardSrc.replace('__SEO__', JSON.stringify({ title: page.title, description: page.description, image: S.url(S.SOCIAL_IMAGE.path) }).replace(/</g, '\\u003c'))}</script>`;
+const guardTag = () => {
+  const pages = Object.fromEntries(S.PAGES.map((p) => [p.path, { title: p.title, description: p.description }]));
+  const data = JSON.stringify({ site: S.SITE_URL, image: S.url(S.SOCIAL_IMAGE.path), pages }).replace(/</g, '\\u003c');
+  return `<!-- zsh-seo-guard --><script>${guardSrc.replace('__SEO__', data)}</script>`;
+};
 
 // ---------- JSON-LD ----------
 const id = (frag) => `${S.SITE_URL}/#${frag}`;
@@ -27,6 +32,7 @@ const labNode = () => ({
   description: S.PAGES[0].description,
   logo: { '@type': 'ImageObject', '@id': id('logo'), url: S.url(S.LOGO_PATH), contentUrl: S.url(S.LOGO_PATH), caption: 'Zhang Soil Hydrology Lab Root X logo' },
   parentOrganization: { '@id': id('department') },
+  member: { '@id': id('xi-zhang') },
   address: { '@type': 'PostalAddress', addressLocality: 'Knoxville', addressRegion: 'Tennessee', addressCountry: 'US' },
   knowsAbout: S.EXPERTISE,
 });
@@ -39,16 +45,34 @@ const personNode = () => ({
   worksFor: { '@id': id('department') }, affiliation: { '@id': id('lab') },
   knowsAbout: S.EXPERTISE, sameAs: [S.PERSON.profile, S.PERSON.scholar, S.PERSON.x],
 });
+const entities = () => [labNode(), ...departmentNodes(), personNode()];
+
+// ScholarlyArticle list generated from publications.md (journal articles only; nothing is maintained twice)
+function articleList() {
+  const recs = parsePublications(readFileSync('publications.md', 'utf8'));
+  return { '@type': 'ItemList', '@id': S.url('/publications/') + '#articles', name: 'Peer-reviewed journal articles', numberOfItems: recs.length,
+    itemListElement: recs.map((r, i) => {
+      const art = { '@type': 'ScholarlyArticle', name: r.title, headline: r.title,
+        author: r.authors.map((a) => (a.pi ? { '@id': id('xi-zhang') } : { '@type': 'Person', name: a.name })),
+        isPartOf: { '@type': 'Periodical', name: r.journal }, datePublished: r.year };
+      if (r.url) art.url = r.url;
+      if (r.doi) art.identifier = { '@type': 'PropertyValue', propertyID: 'DOI', value: r.doi };
+      return { '@type': 'ListItem', position: i + 1, item: art };
+    }) };
+}
 
 function graph(page) {
   const pageUrl = S.url(page.path);
   const nodes = [];
-  if (page.key === 'home') nodes.push({ '@type': 'WebSite', '@id': id('website'), url: S.url('/'), name: S.SITE_NAME, inLanguage: 'en', publisher: { '@id': id('lab') } }, labNode(), ...departmentNodes());
-  if (page.key === 'people') nodes.push(labNode(), ...departmentNodes(), personNode());
+  if (page.key === 'home') nodes.push({ '@type': 'WebSite', '@id': id('website'), url: S.url('/'), name: S.SITE_NAME, inLanguage: 'en', publisher: { '@id': id('lab') } });
+  if (['home', 'people', 'research', 'publications'].includes(page.key)) nodes.push(...entities());
   const web = { '@type': page.type, '@id': `${pageUrl}#webpage`, url: pageUrl, name: page.title, description: page.description, inLanguage: 'en',
     isPartOf: { '@id': id('website') }, primaryImageOfPage: { '@type': 'ImageObject', url: S.url(S.SOCIAL_IMAGE.path) } };
-  if (page.key === 'home') web.about = { '@id': id('lab') };
-  if (page.key === 'people') { web.mainEntity = { '@id': id('xi-zhang') }; web.about = { '@id': id('xi-zhang') }; }
+  if (page.key === 'home') { web.about = { '@id': id('lab') }; web.relatedLink = [S.url('/research/'), S.url('/people/'), S.url('/publications/')]; }
+  if (page.key === 'research') { web.about = { '@id': id('lab') }; web.relatedLink = [S.url('/publications/'), S.url('/people/')]; }
+  if (page.key === 'people') { web.about = [{ '@id': id('xi-zhang') }, { '@id': id('lab') }]; web.relatedLink = [S.url('/publications/')]; }
+  if (page.key === 'publications') { web.about = { '@id': id('xi-zhang') }; web.mainEntity = { '@id': S.url('/publications/') + '#articles' }; web.relatedLink = [S.url('/research/'), S.url('/people/')]; nodes.push(articleList()); }
+  if (page.key === 'join-us') web.about = { '@id': id('lab') };
   if (page.key !== 'home') {
     web.breadcrumb = { '@id': `${pageUrl}#breadcrumb` };
     nodes.push(web, { '@type': 'BreadcrumbList', '@id': `${pageUrl}#breadcrumb`, itemListElement: [
@@ -96,8 +120,25 @@ function patch(page) {
   head = head.replace(/<meta (?:name="twitter:[^"]*"|property="og:(?:image:[a-z_]+|type|url|site_name|locale)") content="[^"]*"\s*\/?>/g, '');
   const ld = JSON.stringify(graph(page)).replace(/</g, '\\u003c');
   html = head + '<!-- zsh-seo -->' + append.join('') + `<script type="application/ld+json">${ld}</script>` +
-    (page.key === 'home' ? '' : guardTag(page)) + (S.ANALYTICS_ENABLED ? analyticsTag : '') + rest;
+    (page.key === 'home' ? '' : guardTag()) + (S.ANALYTICS_ENABLED ? analyticsTag : '') + rest;
+  if (page.key !== 'home') html = tuneMystPage(html);
   writeFileSync(p, html);
+}
+
+// MyST pages: internal links point straight at the canonical URLs (no redirect, no /index.html duplicate),
+// the body font is preloaded, below-the-fold images load lazily.
+// Note: do NOT edit or remove existing <head> nodes here (React hydration compares stylesheet links and fails with #418).
+function tuneMystPage(html) {
+  const T = (process.env.ZSH_TUNE || 'font,links,lazy').split(',');
+  const i = html.indexOf('</head>');
+  let head = html.slice(0, i), body = html.slice(i);
+  if (T.includes('font')) head += '<link rel="preload" href="/fonts/inter-lab-normal.woff2" as="font" type="font/woff2" crossorigin/>';
+  const fix = (t) => t.replace(/href="\/index\.html(#[^"]*)?"/g, (m, h) => `href="/${h || ''}"`)
+    .replace(/href="\/(research|people|publications|teaching|news|join-us)(#[^"]*)?"/g, (m, p, h) => `href="/${p}/${h || ''}"`);
+  if (T.includes('links')) body = fix(body);
+  let n = 0;
+  if (T.includes('lazy')) body = body.replace(/<img\b[^>]*>/g, (tag) => (++n <= 2 || /loading=/.test(tag) ? tag : tag.replace('<img', '<img loading="lazy" decoding="async"')));
+  return head + body;
 }
 
 // ---------- sitemap ----------

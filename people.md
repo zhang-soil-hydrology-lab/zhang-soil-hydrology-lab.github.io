@@ -35,7 +35,7 @@ Department of Biosystems Engineering and Soil Science
 :::{div}
 :class: zpl-links
 
-[![Email Xi Zhang](images/people/mail.svg)](mailto:xi.zhang@utk.edu "Email Xi Zhang") [![UTK Profile](images/people/ut-profile.png)](https://utia.tennessee.edu/person/?id=208141 "UTK Profile") [![Google Scholar](images/people/scholar.svg)](https://scholar.google.com/citations?user=1rKZI8UAAAAJ&hl=en "Google Scholar") [![X](images/people/x.svg)](https://x.com/xizhang_soil "X")
+[![Email Xi Zhang](images/people/mail.svg)](mailto:xi.zhang@utk.edu "Email Xi Zhang") [![Xi Zhang’s UTK faculty profile](images/people/ut-profile.png)](https://utia.tennessee.edu/person/?id=208141 "UTK faculty profile") [![Xi Zhang on Google Scholar](images/people/scholar.svg)](https://scholar.google.com/citations?user=1rKZI8UAAAAJ&hl=en "Google Scholar") [![Xi Zhang on X](images/people/x.svg)](https://x.com/xizhang_soil "X")
 
 :::
 
@@ -136,7 +136,7 @@ Soil Science, ’28
 :::{div}
 :class: zpl-portrait
 
-![Illustrated placeholder for Joshua Evans](images/people/joshua-evans-avatar.png)
+![Illustrated avatar of Joshua Evans](images/people/joshua-evans-avatar.png)
 
 :::
 

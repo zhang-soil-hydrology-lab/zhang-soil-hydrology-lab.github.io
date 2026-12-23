@@ -3,6 +3,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
 import * as S from './seo-data.mjs';
+import { parsePublications, countJournalBullets } from './publications-data.mjs';
 
 const OUT = process.argv[2] || '_build/html';
 const errors = [];
@@ -144,6 +145,44 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
   const rb = read('robots.txt');
   if (!new RegExp(`^Sitemap: ${S.url('/sitemap.xml').replace(/[.]/g, '\\.')}\\s*$`, 'm').test(rb)) err('robots.txt: Sitemap line missing or wrong');
   if (/^Disallow:\s*\/\s*$/m.test(rb) || !/^Allow: \/\s*$/m.test(rb)) err('robots.txt must allow crawling of the site');
+}
+
+
+// ---------- Phase 2: metadata quality, images, internal links, publications structured data ----------
+{
+  const strip = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/\s+/g, ' ');
+  for (const pg of S.PAGES) {
+    if (pg.title.length > 65) err(`${pg.file}: title is ${pg.title.length} characters (limit 65)`);
+    if (pg.description.length < 70 || pg.description.length > 165) err(`${pg.file}: description is ${pg.description.length} characters (70-165)`);
+    const html = read(pg.file), body = html.split('</head>')[1] || '';
+    for (const m of body.matchAll(/<img\b[^>]*>/g)) {
+      if (!/\balt="/.test(m[0])) err(`${pg.file}: image without alt attribute: ${(m[0].match(/src="([^"]*)"/) || [])[1]}`);
+      if (/\balt="[^"]{140,}"/.test(m[0])) err(`${pg.file}: alt text longer than 140 characters`);
+    }
+    if (pg.key !== 'home') {
+      for (const m of body.matchAll(/href="(\/(?:index\.html|research|people|publications|teaching|news|join-us))(?:#[^"]*)?"/g)) err(`${pg.file}: internal link ${m[1]} should point to the canonical URL (trailing slash / site root)`);
+      if (!html.includes('<!-- zsh-seo-guard -->')) err(`${pg.file}: metadata guard missing`);
+    } else {
+      if (!/<img class="layer"[^>]*fetchpriority="high"/.test(html)) err('home: hero image must keep fetchpriority="high" (it is the largest contentful paint element)');
+      if (/<img class="layer"[^>]*loading="lazy"/.test(html)) err('home: hero image must not be lazy-loaded');
+    }
+  }
+  for (const f of ['fonts/inter-lab-normal.woff2', 'fonts/inter-lab-italic.woff2', 'home-assets/valley-1400.webp']) if (!existsSync(join(OUT, f))) err(`missing ${f}`);
+
+  // every journal article of publications.md is crawlable HTML text and in the structured data
+  const md = readFileSync('publications.md', 'utf8'), recs = parsePublications(md);
+  if (recs.length !== countJournalBullets(md)) err(`publications.md: parsed ${recs.length} journal articles but found ${countJournalBullets(md)} entries`);
+  const pubHtml = read('publications/index.html'), text = decode(strip(pubHtml));
+  const ld = JSON.parse(pubHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const list = ld.find((n) => n['@type'] === 'ItemList');
+  if (!list || list.itemListElement.length !== recs.length) err(`publications: JSON-LD must list ${recs.length} ScholarlyArticle items`);
+  const seen = new Set();
+  for (const r of recs) {
+    const key = r.title.toLowerCase(); if (seen.has(key)) err(`publications.md: duplicate title "${r.title}"`); seen.add(key);
+    if (!text.includes(r.title.replace(/\s+/g, ' '))) err(`publications: title not present as text in the page: "${r.title.slice(0, 70)}"`);
+    if (r.doi && !pubHtml.includes(`href="${r.url}"`)) err(`publications: link missing for ${r.doi}`);
+  }
 }
 
 

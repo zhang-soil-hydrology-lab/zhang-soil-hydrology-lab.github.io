@@ -30,8 +30,9 @@ scripts/serve.mjs            static server for _build/html
 scripts/seo-data.mjs         titles, descriptions, GA ID, Search Console tag, social image: single source of truth
 scripts/seo-postprocess.mjs  adds SEO metadata, JSON-LD, analytics script; writes sitemap.xml and robots.txt
 scripts/site-analytics.js    opt-in consent UI, Google tag, custom events (inlined in every page)
-scripts/site-seo-guard.js    re-applies approved title/description after MyST hydration
-static/                      files copied to the site root (social image)
+scripts/site-seo-guard.js    re-applies approved title/description/canonical (looked up by current URL) after MyST hydration
+scripts/publications-data.mjs parses publications.md (ScholarlyArticle JSON-LD, validation)
+static/                      files copied to the site root (social image, fonts/inter-lab-*.woff2)
 .github/workflows/           deploy.yml (push to main) and build.yml (pull requests)
 ```
 
@@ -60,6 +61,9 @@ Homepage specifics (do not change unless asked): the four animation stages (Rain
 - The footer "Privacy settings" link exists on every page (`lab-footer.md`, Home footer) and opens the consent dialog; the footer link on MyST pages must stay `/index.html#privacy-settings`.
 - Never test analytics against the live site; use a localhost copy with a mocked gtag (see README).
 - Do not add Google Tag Manager or a second analytics installation. `npm run validate` fails on duplicates, a wrong ID, missing canonical/Open Graph/JSON-LD, a changed Search Console tag or a wrong sitemap.
+- Never edit or remove existing `<head>` nodes of MyST pages in `seo-postprocess.mjs` (React hydration error #418); only append nodes or change body markup. After any change to post-processing, load a MyST page in a browser and check the console for errors.
+- People is a `CollectionPage` (several people), not a `ProfilePage`. Publications JSON-LD is generated from `publications.md`; keep the entry format so `publications-data.mjs` can parse it. Do not add `citation_*` meta tags to the list page or create per-article pages without approval.
+- The homepage hero image keeps `fetchpriority="high"` and is never lazy-loaded; below-the-fold images on MyST pages get `loading="lazy"` at build time.
 - JSON-LD may only contain verified facts (lab, department, university, PI title, official profile, Scholar, X, expertise list). Do not invent awards, funding, ORCID or affiliations.
 
 ### CSS (`custom.css`)

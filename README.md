@@ -100,7 +100,8 @@ Everything in this section is generated at build time; no page source needs to b
 | `scripts/seo-data.mjs` | **Single source of truth**: page titles and descriptions, canonical paths, Google Analytics measurement ID, `ANALYTICS_ENABLED` switch, Search Console tag, social image, verified lab and PI facts used in the structured data |
 | `scripts/seo-postprocess.mjs` | Writes titles, descriptions, canonical URLs, Open Graph and Twitter/X cards and JSON-LD into every page, inlines the analytics script, and generates `sitemap.xml` and `robots.txt` |
 | `scripts/site-analytics.js` | Consent interface, Google tag loading and custom events (inlined into every page) |
-| `scripts/site-seo-guard.js` | Re-applies the approved title and description after the MyST theme hydrates in the browser (the theme otherwise replaces them with "page - site") |
+| `scripts/site-seo-guard.js` | Re-applies the approved title, description and canonical URL after the MyST theme hydrates in the browser (the theme otherwise replaces them with "page - site"). Values are looked up from the current address, so they stay correct after client-side navigation and back/forward |
+| `scripts/publications-data.mjs` | Parses `publications.md`; the journal articles become `ScholarlyArticle` JSON-LD automatically (no second list to maintain) |
 | `static/social/zhang-soil-hydrology-lab-social.jpg` | 1200 x 630 social sharing image (the homepage illustration plus logo and name); copied to `/social/` |
 | `Home_V3/web/index.html` | Contains the Google Search Console verification meta tag (static, once). Do not remove it |
 
@@ -126,6 +127,17 @@ All events also carry `page_path`. `link_location` is `header`, `content` or `fo
 GA4 settings to check in the Google Analytics admin (cannot be set from code): Data collection - keep Google signals off; Data streams - Enhanced measurement - turn **off** "Page changes based on browser history events" (it would duplicate page views) and review outbound clicks, site search and file downloads; set data retention as required.
 
 **Metadata and structured data.** Titles and descriptions are browser/search metadata only and do not change visible headings. The People, Teaching, News and Join Us pages contain their page title as a visually hidden `<h1>`. JSON-LD uses the verified lab, department, university and PI facts (and nothing else); extend `scripts/seo-postprocess.mjs` only with verified information. `npm run validate` checks titles, descriptions, canonical URLs, Open Graph/Twitter tags, JSON-LD syntax, the social image size, the Search Console tag, a single analytics installation with the right ID, the sitemap (seven canonical URLs) and `robots.txt`.
+
+**Phase 2 additions (academic SEO and performance).**
+
+- Titles and descriptions follow the search intent of each page (see `scripts/seo-data.mjs`); the validator enforces uniqueness and length (title up to 65, description 70-165 characters). Do not add `meta keywords`.
+- The People page is a `CollectionPage` (it lists several people, so it is not a `ProfilePage`). Home, Research, People and Publications share one entity graph (`#lab`, `#department`, `#university`, `#xi-zhang`). The Publications page lists every journal article of `publications.md` as `ScholarlyArticle` (title, authors as shown, journal, year, DOI link). Entries must keep the documented format (`- **Title**`, authors line, `*Journal* ... · year · [View article](...)`); the build fails with the entry name if one cannot be parsed. No `citation_*` meta tags are used on the list page, and no per-article pages exist.
+- Internal links on the MyST pages point at canonical URLs (`/research/`, `/` instead of `/research`, `/index.html`), so navigation needs no redirect. Below-the-fold images are lazy-loaded and the body font is preloaded; the hero image on the homepage is high priority and never lazy.
+- Fonts (`static/fonts/inter-lab-*.woff2`) are separate files instead of base64 data inside `custom.css`; the homepage hero has a 1400 px variant (`valley-1400.webp`) selected by `srcset` on narrower screens.
+- **Do not edit or remove existing `<head>` nodes of the MyST pages in post-processing** (for example the theme's three third-party stylesheet links): React hydration then fails with error #418 and the page is re-rendered on the client. Only append new nodes or change the body.
+- Analytics: the Google tag now starts about 1.2 s after page load for returning visitors, after MyST's own `history.replaceState` calls, so GA4 Enhanced Measurement "history change" detection cannot count them as extra page views.
+
+Maintenance commands: `npm run build`, `npm run validate` (all SEO checks), `npm run preview`.
 
 **Testing analytics without polluting statistics.** Never test on the live site. Copy `_build/html`, change `host` in the inlined analytics script to `localhost` and `src` to a local mock file, then serve the copy and inspect `window.dataLayer`.
 

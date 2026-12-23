@@ -1,6 +1,7 @@
 // Minimal static file server for the built site (no dependencies).
 // Usage: node scripts/serve.mjs [dir=_build/html] [port=8123]
 import { createServer } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 
@@ -16,6 +17,10 @@ createServer((req, res) => {
   const cands = [base, join(base, 'index.html'), `${base}.html`];
   const file = cands.find((c) => existsSync(c) && statSync(c).isFile());
   if (!file) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
-  res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' });
-  res.end(readFileSync(file));
+  const type = types[extname(file)] || 'application/octet-stream';
+  let body = readFileSync(file);
+  const headers = { 'content-type': type, 'cache-control': 'no-store' };
+  if (/text|javascript|json|xml|svg/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) { body = gzipSync(body); headers['content-encoding'] = 'gzip'; }   // like GitHub Pages
+  res.writeHead(200, headers);
+  res.end(body);
 }).listen(port, () => console.log(`Serving ${dir} at http://localhost:${port}/  (Ctrl+C to stop)`));

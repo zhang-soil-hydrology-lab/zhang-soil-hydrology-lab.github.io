@@ -155,6 +155,7 @@
       d.appendChild(ul);
       d.appendChild(mk('p', {}, 'We never send e-mail addresses, names, message text or form content. E-mail link clicks are counted without the address. Google signals, advertising features and user IDs are turned off.'));
       d.appendChild(mk('p', {}, 'If you decline, nothing is loaded from or sent to Google. Your choice is stored only in your browser (local storage) and you can change it at any time with "Privacy settings" in the footer. Declining after accepting removes the analytics cookies.'));
+      d.appendChild(mk('p', {}, 'Independently of this choice, some pages load style sheets from public content delivery networks (jsDelivr and cdnjs), which therefore receive your IP address and browser details with the request.'));
       var cur = mk('p', { id: 'zsh-privacy-current' }); d.appendChild(cur);
       var close = mk('button', { type: 'button', 'class': 'zsh-clink' }, 'Close'); close.onclick = function () { d.close(); };
       d.appendChild(buttons(close)); document.body.appendChild(d);
@@ -170,7 +171,9 @@
 
   function init() {
     var v = store();
-    if (v === 'granted' && canTrack()) load();
+    // returning visitors: the Google tag starts ~1.2 s after load, i.e. after MyST's own post-load history.replaceState calls,
+    // so Enhanced Measurement "history change" detection cannot count them as extra page views
+    if (v === 'granted' && canTrack()) setTimeout(load, 1200);
     else if (!v) setTimeout(banner, 1500);          // after hydration, so the page markup is never disturbed
   }
   if (document.readyState === 'complete') init(); else window.addEventListener('load', init);
