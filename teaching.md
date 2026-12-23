@@ -2,7 +2,6 @@
 title: Teaching
 short_title: Teaching
 site:
-  hide_title_block: true
   hide_outline: true
   hide_footer_links: true
 ---

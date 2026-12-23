@@ -7,7 +7,8 @@
 Zhang Soil Hydrology Lab  
 Department of Biosystems Engineering and Soil Science  
 University of Tennessee, Knoxville  
-Knoxville, Tennessee, USA
+Knoxville, Tennessee, USA  
+[Privacy settings](/index.html#privacy-settings)
 
 :::
 

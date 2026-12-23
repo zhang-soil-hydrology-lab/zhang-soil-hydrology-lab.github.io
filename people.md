@@ -1,8 +1,7 @@
 ---
-title: People
+title: Xi Zhang and Lab Members
 short_title: People
 site:
-  hide_title_block: true
   hide_outline: true
   hide_footer_links: true
 ---

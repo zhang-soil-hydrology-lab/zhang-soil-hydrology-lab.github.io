@@ -1178,3 +1178,28 @@ body article.article-grid.content > .zsj-join {
   max-width: 990px;
 }
 /* END ZSH Join Us layout */
+
+/* BEGIN ZSH accessibility helpers */
+/* The page title (h1) of People, Teaching, News and Join Us stays in the document for screen readers and
+   search engines but is not shown; those pages start with their own designed content. */
+body:has(.myst-top-nav-item a[aria-current="page"]:is([href="/people"], [href="/teaching"], [href="/news"], [href="/join-us"])) article .myst-fm-block {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Footer "Privacy settings" link (opens the analytics consent dialog) */
+.zsh-address .zsh-lines a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.zsh-address .zsh-lines a:hover {
+  color: #086b61;
+}
+/* END ZSH accessibility helpers */

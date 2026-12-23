@@ -2,7 +2,6 @@
 title: Join Us
 short_title: Join Us
 site:
-  hide_title_block: true
   hide_outline: true
   hide_footer_links: true
 ---

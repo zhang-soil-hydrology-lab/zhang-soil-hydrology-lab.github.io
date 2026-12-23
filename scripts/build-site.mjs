@@ -3,7 +3,8 @@
 //   2. finalize-site.mjs                       -> shared header script inlined in every MyST page
 //   3. overlay Home_V3/web onto the output     -> the approved Home V3 document becomes index.html
 //   4. sync-home-news.mjs                      -> homepage Lab News = first 3 items of news.md
-//   5. sitemap.xml / robots.txt                -> localhost address replaced by the production URL
+//   5. static/ (social sharing image)          -> copied to the site root
+//   6. seo-postprocess.mjs                      -> titles, descriptions, canonical, Open Graph, JSON-LD, analytics, sitemap.xml, robots.txt
 // Usage: node scripts/build-site.mjs        (SITE_URL=https://... to change the production URL)
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -31,4 +32,6 @@ for (const f of ['sitemap.xml', 'robots.txt']) {
   if (!existsSync(p)) { console.warn(`build-site: warning: ${p} not found, URL rewrite skipped`); continue; }
   writeFileSync(p, readFileSync(p, 'utf8').replace(/http:\/\/(?:localhost(?::\d+)?|pre\.render)/g, SITE_URL));
 }
+if (existsSync('static')) cpSync('static', OUT, { recursive: true });
+node('scripts/seo-postprocess.mjs', OUT);
 console.log(`\nbuild-site: done -> ${OUT}`);

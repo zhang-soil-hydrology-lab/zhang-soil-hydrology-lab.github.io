@@ -27,6 +27,11 @@ scripts/site-header.js       pins light theme; mobile menu toggle (data-zsh-menu
 scripts/sync-home-news.mjs   writes the latest 3 items of news.md into the homepage
 scripts/validate-site.mjs    post-build checks (pages, nav, links, assets, news, URLs)
 scripts/serve.mjs            static server for _build/html
+scripts/seo-data.mjs         titles, descriptions, GA ID, Search Console tag, social image: single source of truth
+scripts/seo-postprocess.mjs  adds SEO metadata, JSON-LD, analytics script; writes sitemap.xml and robots.txt
+scripts/site-analytics.js    opt-in consent UI, Google tag, custom events (inlined in every page)
+scripts/site-seo-guard.js    re-applies approved title/description after MyST hydration
+static/                      files copied to the site root (social image)
 .github/workflows/           deploy.yml (push to main) and build.yml (pull requests)
 ```
 
@@ -46,6 +51,16 @@ Homepage specifics (do not change unless asked): the four animation stages (Rain
 ### News synchronization
 
 `news.md` is the single source for the News page and the homepage. Structure: `## year` → `### Month` → one paragraph per item, newest first (the page uses `zsn-year` / `zsn-month` divs; keep the colon counts). At build time `sync-home-news.mjs` takes the first three paragraphs in file order, drops links and bold, keeps `*italic*` (journal names), formats the date as "Jan 2027", and writes them into the homepage. It exits with an error (failing the build) if parsing fails. Never hand-edit the homepage news list.
+
+### SEO, analytics and privacy
+
+- All metadata comes from `scripts/seo-data.mjs` and is written into the static HTML by `seo-postprocess.mjs` (last build step). Change titles/descriptions there, never in `_build/`. They are browser/search metadata only; do not alter visible headings. MyST pages re-render their own title on hydration, so `site-seo-guard.js` re-applies the approved values; keep both.
+- The Search Console tag lives in `Home_V3/web/index.html` (once, in the head; validated). Never remove or modify it.
+- GA4 (ID in `seo-data.mjs`) uses the direct Google tag, no Tag Manager, **opt-in only**: nothing loads before the visitor accepts; tracking only on the production hostname; Signals/ads/user IDs off; URLs sent without query or fragment; never send e-mail addresses, names or form content. One `page_view` per visit is sent manually. Custom events and GA4 settings are documented in README ("Analytics, privacy and SEO"). Set `ANALYTICS_ENABLED = false` to disable everything. Do not claim institutional or legal compliance in the privacy notice.
+- The footer "Privacy settings" link exists on every page (`lab-footer.md`, Home footer) and opens the consent dialog; the footer link on MyST pages must stay `/index.html#privacy-settings`.
+- Never test analytics against the live site; use a localhost copy with a mocked gtag (see README).
+- Do not add Google Tag Manager or a second analytics installation. `npm run validate` fails on duplicates, a wrong ID, missing canonical/Open Graph/JSON-LD, a changed Search Console tag or a wrong sitemap.
+- JSON-LD may only contain verified facts (lab, department, university, PI title, official profile, Scholar, X, expertise list). Do not invent awards, funding, ORCID or affiliations.
 
 ### CSS (`custom.css`)
 

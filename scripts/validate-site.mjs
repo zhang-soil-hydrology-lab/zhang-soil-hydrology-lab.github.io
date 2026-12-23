@@ -2,6 +2,7 @@
 // Usage: node scripts/validate-site.mjs [dir]
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, posix } from 'node:path';
+import * as S from './seo-data.mjs';
 
 const OUT = process.argv[2] || '_build/html';
 const errors = [];
@@ -36,7 +37,7 @@ for (const [name, file] of Object.entries(PAGES)) {
   if (name === '') {
     // Home V3
     if (!html.includes('id="home"')) err('index.html is not the Home V3 document');
-    if (html.includes('myst-top-nav')) err('index.html still contains the MyST header (old homepage)');
+    if (html.includes('class="myst-top-nav')) err('index.html still contains the MyST header (old homepage)');
     if (!/<button class="step"/.test(html) || (html.match(/<button class="step"/g) || []).length !== 4) err('homepage: expected 4 animation stage buttons');
     for (const a of ['home-assets/root-x.webp', 'home-assets/valley.webp', 'home-assets/inter.woff2']) if (!existsSync(join(OUT, a))) err(`missing ${a}`);
     const stories = html.match(/<div class="story"><time datetime="\d{4}-\d{2}">/g) || [];
@@ -69,6 +70,82 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
   const dups = wanted.filter((u, i) => wanted.indexOf(u) !== i);
   if (dups.length) err(`publications.md: duplicate links: ${[...new Set(dups)].join(', ')}`);
 }
+
+// ---------- SEO, social sharing, structured data and analytics (see scripts/seo-data.mjs) ----------
+{
+  const count = (h, re) => (h.match(re) || []).length;
+  const attr = (h, re) => (h.match(re) || [])[1];
+  const titles = new Set(), descs = new Set(), canon = new Set();
+  const jpegSize = (file) => {                       // width/height of a baseline or progressive JPEG
+    const b = readFileSync(file); let i = 2;
+    while (i < b.length) { if (b[i] !== 0xff) return null; const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+      i += 2 + len; }
+    return null;
+  };
+  const img = join(OUT, S.SOCIAL_IMAGE.path);
+  if (!existsSync(img)) err(`social sharing image missing: ${S.SOCIAL_IMAGE.path}`);
+  else { const d = jpegSize(img); if (!d || d.w !== S.SOCIAL_IMAGE.width || d.h !== S.SOCIAL_IMAGE.height) err(`social image must be ${S.SOCIAL_IMAGE.width}x${S.SOCIAL_IMAGE.height}, found ${d && d.w}x${d && d.h}`); }
+  if (!existsSync(join(OUT, S.LOGO_PATH))) err(`logo missing: ${S.LOGO_PATH}`);
+
+  for (const pg of S.PAGES) {
+    const html = read(pg.file), head = html.split('</head>')[0], f = pg.file, url = S.url(pg.path);
+    if (count(head, /<title>/g) !== 1 || attr(head, /<title>([^<]*)<\/title>/) !== pg.title.replace(/&/g, '&amp;')) err(`${f}: <title> must be exactly "${pg.title}"`);
+    if (count(head, /<meta name="description"/g) !== 1 || !head.includes(`<meta name="description" content="${pg.description}"`)) err(`${f}: meta description missing, duplicated or different`);
+    titles.add(pg.title); descs.add(pg.description);
+    const cl = head.match(/<link rel="canonical" href="([^"]+)"/g) || [];
+    if (cl.length !== 1 || !cl[0].includes(`href="${url}"`)) err(`${f}: expected exactly one canonical ${url}`); canon.add(url);
+    if (!/<html lang="en"/.test(html)) err(`${f}: <html lang="en"> missing`);
+    if (!/<meta name="viewport"/.test(head)) err(`${f}: viewport meta missing`);
+    if (/noindex|nofollow/i.test(head.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, ''))) err(`${f}: contains a noindex/nofollow directive`);
+    if (count(html, /<h1[ >]/g) < 1) err(`${f}: no <h1>`);
+    for (const [k, v] of [['og:title', pg.title], ['og:description', pg.description], ['og:type', 'website'], ['og:url', url], ['og:site_name', S.SITE_NAME],
+      ['og:image', S.url(S.SOCIAL_IMAGE.path)], ['og:image:alt', S.SOCIAL_IMAGE.alt], ['og:image:width', String(S.SOCIAL_IMAGE.width)], ['og:image:height', String(S.SOCIAL_IMAGE.height)]]) {
+      const m = head.match(new RegExp(`<meta property="${k}" content="([^"]*)"`, 'g')) || [];
+      if (m.length !== 1 || !m[0].includes(`content="${v.replace(/&/g, '&amp;')}"`)) err(`${f}: ${k} must appear once with the approved value`);
+    }
+    for (const [k, v] of [['twitter:card', 'summary_large_image'], ['twitter:title', pg.title], ['twitter:description', pg.description], ['twitter:image', S.url(S.SOCIAL_IMAGE.path)]]) {
+      const m = head.match(new RegExp(`<meta name="${k}" content="([^"]*)"`, 'g')) || [];
+      if (m.length !== 1 || !m[0].includes(`content="${v.replace(/&/g, '&amp;')}"`)) err(`${f}: ${k} must appear once with the approved value`);
+    }
+    if (/localhost|pre\.render|127\.0\.0\.1/.test(head.replace(/<script[\s\S]*?<\/script>/g, ''))) err(`${f}: head metadata contains a local or placeholder URL`);
+    // JSON-LD
+    const lds = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+    if (lds.length !== 1) err(`${f}: expected one JSON-LD block, found ${lds.length}`);
+    else try {
+      const g = JSON.parse(lds[0][1])['@graph'], ids = g.map((n) => n['@id']);
+      if (new Set(ids).size !== ids.length) err(`${f}: duplicate @id in JSON-LD`);
+      if (!g.some((n) => n['@type'] === pg.type && n.url === url)) err(`${f}: JSON-LD ${pg.type} for ${url} missing`);
+      if (!JSON.stringify(g).includes(S.SITE_URL)) err(`${f}: JSON-LD has no absolute ids`);
+      if (pg.key === 'home' && !['WebSite', 'ResearchOrganization'].every((t) => g.some((n) => n['@type'] === t))) err('home: JSON-LD needs WebSite and ResearchOrganization');
+      if (pg.key === 'people' && !g.some((n) => n['@type'] === 'Person' && n.name === S.PERSON.name)) err('people: JSON-LD Person missing');
+      if (pg.key !== 'home' && !g.some((n) => n['@type'] === 'BreadcrumbList')) err(`${f}: BreadcrumbList missing`);
+    } catch (e) { err(`${f}: JSON-LD is not valid JSON (${e.message})`); }
+    // Search Console verification: exactly once, on the homepage only
+    const gsc = count(html, /<meta name="google-site-verification"/g);
+    if (pg.key === 'home') { if (gsc !== 1 || !head.includes(S.GSC_TAG)) err('home: the Google Search Console verification tag must be present exactly once, unchanged'); }
+    else if (gsc !== 0) err(`${f}: unexpected Search Console tag`);
+    // analytics: exactly one inline installation of the configured measurement ID; no static tag-manager loaders
+    const inst = count(html, /<!-- zsh-site-analytics -->/g);
+    if (S.ANALYTICS_ENABLED && inst !== 1) err(`${f}: expected exactly one analytics installation, found ${inst}`);
+    if (!S.ANALYTICS_ENABLED && inst !== 0) err(`${f}: analytics must be absent when ANALYTICS_ENABLED is false`);
+    if (inst) { const ids = new Set(html.match(/G-[A-Z0-9]{6,}/g) || []); if (ids.size !== 1 || !ids.has(S.GA_ID)) err(`${f}: measurement ID must be only ${S.GA_ID}`); }
+    if (/GTM-[A-Z0-9]+|<script[^>]+googletagmanager\.com/.test(html)) err(`${f}: static Google Tag Manager/gtag script found (the consent script must be the only loader)`);
+    if (/gtag\(['"]config['"]/.test(html.replace(/<script>[\s\S]*?zsh-site-analytics[\s\S]*?<\/script>/, '')) && count(html, /gtag\('config'/g) > 1) err(`${f}: more than one gtag config`);
+  }
+  if (titles.size !== S.PAGES.length) err('page titles are not unique');
+  if (descs.size !== S.PAGES.length) err('page descriptions are not unique');
+  if (canon.size !== S.PAGES.length) err('canonical URLs are not unique');
+
+  // sitemap: exactly the seven canonical URLs
+  const sm = read('sitemap.xml'), locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (locs.join('|') !== S.PAGES.map((p) => S.url(p.path)).join('|')) err(`sitemap.xml must list exactly the seven canonical URLs (found: ${locs.join(', ')})`);
+  for (const m of sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) if (!/^\d{4}-\d{2}-\d{2}$/.test(m[1])) err(`sitemap.xml: invalid lastmod ${m[1]}`);
+  const rb = read('robots.txt');
+  if (!new RegExp(`^Sitemap: ${S.url('/sitemap.xml').replace(/[.]/g, '\\.')}\\s*$`, 'm').test(rb)) err('robots.txt: Sitemap line missing or wrong');
+  if (/^Disallow:\s*\/\s*$/m.test(rb) || !/^Allow: \/\s*$/m.test(rb)) err('robots.txt must allow crawling of the site');
+}
+
 
 for (const f of ['sitemap.xml', 'robots.txt']) {
   if (!existsSync(join(OUT, f))) continue;

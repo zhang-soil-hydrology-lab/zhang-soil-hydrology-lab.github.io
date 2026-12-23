@@ -14,7 +14,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # full history: sitemap.xml lastmod dates come from each source file's last commit
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
