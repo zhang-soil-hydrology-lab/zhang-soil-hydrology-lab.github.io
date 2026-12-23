@@ -186,6 +186,14 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
 }
 
 
+// Redundant visible page headings (People, Teaching, News, Join Us) must stay visually hidden; the stylesheet rule must not depend on nav hrefs.
+{
+  const cssHref = (read('people/index.html').match(/(\/build\/custom-[^"]+\.css)/) || [])[1];
+  const css = cssHref ? readFileSync(join(OUT, cssHref.slice(1)), 'utf8') : '';
+  if (!/\.myst-fm-block[^{]*\{[^}]*clip:\s*rect\(0/.test(css) || !css.includes('.zsn-archive')) err('custom.css: the visually-hidden rule for the People/Teaching/News/Join Us page headings is missing');
+  for (const f of ['people', 'teaching', 'news', 'join-us']) if (!/<h1\b/.test(read(f + '/index.html'))) err(`${f}: semantic h1 missing (it must stay in the document, visually hidden)`);
+}
+
 for (const f of ['sitemap.xml', 'robots.txt']) {
   if (!existsSync(join(OUT, f))) continue;
   const urls = [...read(f).matchAll(/https?:\/\/[^\s<"']+/g)].map((m) => m[0]);

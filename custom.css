@@ -1182,7 +1182,9 @@ body article.article-grid.content > .zsj-join {
 /* BEGIN ZSH accessibility helpers */
 /* The page title (h1) of People, Teaching, News and Join Us stays in the document for screen readers and
    search engines but is not shown; those pages start with their own designed content. */
-body:has(.myst-top-nav-item a[aria-current="page"]:is([href="/people"], [href="/teaching"], [href="/news"], [href="/join-us"])) article .myst-fm-block {
+/* Keyed to each page's own content wrapper, NOT to nav hrefs (those changed once to canonical URLs and silently broke this rule). */
+article:has(> :is(.zpl-section, .ztc-group, .zsn-archive, .zsj-join)) > .myst-fm-block,
+article:has(:is(.zpl-pi, .ztc-group, .zsn-archive, .zsj-join)) .myst-fm-block {
   position: absolute !important;
   width: 1px;
   height: 1px;
