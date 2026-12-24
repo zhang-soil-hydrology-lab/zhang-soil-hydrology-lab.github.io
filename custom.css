@@ -970,6 +970,7 @@ article .zpl-info>p:nth-of-type(2){margin-top:.63rem}
 article .zpl-pi .zpl-person{align-items:start}
 article .zpl-pi .zpl-portrait{margin-top:.2rem}
 article .zpl-pi h3{font-size:1.53rem}
+article .zpl-pi h3{font-family:var(--zp-font),"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Noto Sans SC","Hiragino Sans GB",sans-serif}
 article .zpl-pi .zpl-links p{display:flex;align-items:center;gap:.3rem;margin:.47rem 0 .23rem -.48rem}
 article .zpl-links a{position:relative;display:inline-flex;width:39px;height:39px;align-items:center;justify-content:center;border-radius:50%;text-decoration:none}
 article .zpl-links a:hover,article .zpl-links a:focus-visible{background:#edf5f3}

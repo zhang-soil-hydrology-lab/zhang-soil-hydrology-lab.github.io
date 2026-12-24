@@ -210,6 +210,13 @@ if (firstYear && homeFirst !== firstYear) err(`homepage newest news year ${homeF
   if (/body:has\(\.myst-top-nav-item[^{]*zsh-top/.test(css)) err('custom.css: footer back-to-top visibility must not depend on navigation hrefs');
 }
 
+// Publications navigation links must not open MyST cross-reference hover previews (guard in site-header.js); PI Chinese name.
+{
+  const pub = read('publications/index.html');
+  if (!pub.includes("t.closest(JUMP)") && !pub.includes('inJump(e.target)')) err('publications: hover-preview guard for .zsh-jump/.zsh-journal links (site-header.js) missing');
+  if (!read('people/index.html').includes('Xi Zhang (张曦)')) err('people: PI heading "Xi Zhang (张曦)" missing');
+}
+
 for (const f of ['sitemap.xml', 'robots.txt']) {
   if (!existsSync(join(OUT, f))) continue;
   const urls = [...read(f).matchAll(/https?:\/\/[^\s<"']+/g)].map((m) => m[0]);

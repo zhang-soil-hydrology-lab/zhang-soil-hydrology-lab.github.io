@@ -67,4 +67,16 @@
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, left: 0, behavior: calm ? 'auto' : 'smooth' });
   }, true);
+  // 4. Publications navigation links (.zsh-jump / .zsh-journal): MyST renders in-page links as cross-reference
+  //    hover cards that list publications. Stop the hover/focus events of these links before React's listeners (React hydrates
+  //    the whole document, so the guard must sit on window, in the capture phase) see them, so no card opens. Clicks, CSS :hover, keyboard focus and touch are untouched.
+  //    React derives "enter" from the pointerout/mouseout of the element being left (relatedTarget = the link), so
+  //    those events are checked on both target and relatedTarget.
+  var JUMP = ':is(.zsh-jump, .zsh-journal) a[href^="#"]';
+  function inJump(n) { return !!(n && n.closest && n.closest(JUMP)); }
+  ['pointerover', 'pointerout', 'pointerenter', 'mouseover', 'mouseout', 'mouseenter', 'focusin'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (inJump(e.target) || inJump(e.relatedTarget)) e.stopPropagation();
+    }, true);
+  });
 })();

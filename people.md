@@ -24,7 +24,7 @@ site:
 ::::::{div}
 :class: zpl-info
 
-### Xi Zhang
+### Xi Zhang (张曦)
 
 Assistant Professor | Soil Physics and Hydrology
 
