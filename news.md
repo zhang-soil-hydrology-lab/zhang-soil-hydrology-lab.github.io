@@ -73,6 +73,15 @@ We welcomed **Owen Allen** to the lab as an undergraduate research assistant.
 ::::{div}
 :class: zsn-month
 
+### July
+
+Congratulations to Lily Hague, Miela Hamm, Andrea Khounmy, Breanna Larson, and Abby Worth on winning [first place in the ASABE Gunlogson Environmental International Student Design Competition](https://herbert.utk.edu/2026/07/30/biosystems-engineering-senior-design-team-places-first-at-national-competition/)! The undergraduate senior design team, led by Xi and co-advised by Hao Gan, developed an automated soil water sampling system to study water, nutrient, and contaminant transport in soils.
+
+::::
+
+::::{div}
+:class: zsn-month
+
 ### June
 
 Xi began leading the Soil Structure and Ecohydrology subgroup of the RUBISCO Soil Moisture Working Group (SMWG). RUBISCO stands for Reducing Uncertainty in Biogeochemical Interactions through Synthesis and Computation.
